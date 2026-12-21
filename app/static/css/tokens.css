@@ -1,0 +1,31 @@
+/* ============================================================
+   StockWatch tokens: a price chart marked up by hand.
+   Loaded by the Flask pages and by both Dash apps. Plotly gets the
+   same values from frontend/theme.py; tests/test_theme.py keeps the
+   two files equal.
+
+   --mark (highlighter yellow) means "selected" or "click here" and
+   nothing else. It is too light to stand alone, so pair it with an
+   ink underline or border, and only put --ink text on it.
+   --gain is for gains only; --loss is for losses, form errors and
+   destructive actions.
+   ============================================================ */
+
+:root {
+  --paper: #E8EDF1;
+  --sheet: #FFFFFF;
+  --ink: #16243A;
+  --ink-2: #44536A;
+  --ink-3: #5B6A80;
+  --grid: #C3D0DB;
+  --mark: #FFD84D;
+  --gain: #0A7043;
+  --loss: #B4232C;
+
+  --font: Archivo, system-ui, sans-serif;
+  --radius: 3px;
+  /* Only for things that float: dialog, toasts, open menus */
+  --shadow-float: 0 8px 24px rgba(22, 36, 58, 0.18);
+
+  color-scheme: light;
+}

@@ -28,6 +28,7 @@ from dash import (
 from dash.exceptions import PreventUpdate
 from flask import jsonify, request
 
+from frontend import theme
 from frontend.actions import (
     add_symbol_to_watchlist,
     confirmation_prompt,
@@ -843,7 +844,9 @@ def _register_edit_callbacks(dash_app, source):
 
 _EXTERNAL_STYLESHEETS = [
     dbc.themes.BOOTSTRAP,
-    "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap",
+    # Served by Flask, shared with the landing and auth pages
+    "/static/css/tokens.css",
+    theme.FONT_URL,
 ]
 
 
@@ -864,7 +867,7 @@ def create_dash_app(flask_app, source=None, url_base_pathname="/dash/", title="S
         index_string=INDEX_STRING,
         meta_tags=[
             {"name": "viewport", "content": "width=device-width, initial-scale=1"},
-            {"name": "theme-color", "content": "#0B0F17"},
+            {"name": "theme-color", "content": theme.SHEET},
         ],
     )
     dash_app.layout = lambda: build_layout(source)

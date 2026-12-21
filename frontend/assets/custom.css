@@ -1,59 +1,11 @@
 /* ============================================================
-   StockWatch design system — warm ink, flat layered depth
-   Surfaces: --bg (page) < --well (inset) < --surface (card)
-   Data typography: IBM Plex Mono for tickers, prices, labels
-   Direction color (gain/loss) is reserved for market data only;
-   copper accent is reserved for interactive UI.
+   Dashboard styles for /dash/ and /demo/.
+   Colors and fonts come from app/static/css/tokens.css.
    ============================================================ */
 
 :root {
-    /* Surfaces */
-    --bg: #121310;
-    --surface: #1B1D18;
-    --surface-2: #24271F;
-    --well: #151712;
-    --hairline: #34382E;
-    --hairline-strong: #505746;
-
-    /* Text — every tier clears WCAG AA (4.5:1) on every surface */
-    --text: #F2EFE5;
-    --text-2: #C4C5B8;
-    --text-3: #A1A693;
-
-    /* Market semantics */
-    --gain: #2FBF71;
-    --gain-bg: rgba(47, 191, 113, 0.12);
-    --gain-border: rgba(47, 191, 113, 0.35);
-    --loss: #FF6B66;
-    --loss-bg: rgba(255, 107, 102, 0.12);
-    --loss-border: rgba(255, 107, 102, 0.35);
-
-    /* Notices (sample data, partial totals, warnings) */
-    --notice: #F5C451;
-    --notice-bg: rgba(245, 196, 81, 0.10);
-    --notice-border: rgba(245, 196, 81, 0.35);
-
-    /* Interactive accent (UI only, never data) */
-    --accent: #E4A47C;
-    --accent-bright: #F0BA97;
-    --accent-bg: rgba(228, 164, 124, 0.12);
-    --accent-border: rgba(228, 164, 124, 0.35);
-    --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-bright);
-
-    /* Geometry */
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.45);
-    --shadow-2: 0 10px 28px rgba(0, 0, 0, 0.35);
     --header-height: 56px;
     --gutter: 24px;
-
-    /* Type */
-    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-data: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
-
-    color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -61,9 +13,10 @@
 }
 
 body {
-    background: var(--bg) !important;
-    color: var(--text) !important;
-    font-family: var(--font-ui) !important;
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    font-family: var(--font) !important;
+    font-variant-numeric: tabular-nums;
     font-size: 15px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -74,11 +27,11 @@ body {
 }
 
 a {
-    color: var(--accent-bright);
+    color: var(--ink);
 }
 
 a:hover {
-    color: var(--accent-bright);
+    color: var(--ink);
 }
 
 .visually-hidden {
@@ -99,17 +52,17 @@ a:hover {
     top: -60px;
     z-index: 2000;
     padding: 10px 16px;
-    background: var(--accent);
-    color: #121310;
+    background: var(--mark);
+    color: var(--ink);
     font-weight: 600;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius);
     text-decoration: none;
     transition: top 120ms ease;
 }
 
 .skip-link:focus {
     top: 12px;
-    color: #121310;
+    color: var(--ink);
 }
 
 /* Visible keyboard focus everywhere; the mouse never draws it */
@@ -118,9 +71,8 @@ a:hover {
 }
 
 :focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring) !important;
-    border-radius: var(--radius-sm);
+    outline: 2px solid var(--ink) !important;
+    outline-offset: 2px;
 }
 
 /* ============================================================
@@ -142,22 +94,22 @@ a:hover {
     flex-wrap: wrap;
     min-height: var(--header-height);
     padding: 8px var(--gutter);
-    background: rgba(27, 29, 24, 0.94);
+    background: var(--sheet);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--grid);
 }
 
 .sw-brand {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.92rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--text) !important;
+    color: var(--ink) !important;
     text-decoration: none !important;
     white-space: nowrap;
     padding: 4px 2px;
@@ -172,14 +124,14 @@ a:hover {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--notice);
-    background: var(--notice-bg);
-    border: 1px solid var(--notice-border);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--ink);
     border-radius: 999px;
     padding: 4px 11px;
     white-space: nowrap;
@@ -190,7 +142,7 @@ a:hover {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--notice);
+    background: var(--ink);
     flex: none;
 }
 
@@ -198,36 +150,36 @@ a:hover {
     display: flex;
     gap: 4px;
     padding: 3px;
-    background: var(--well);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-md);
+    background: var(--sheet);
+    border: 1px solid var(--grid);
+    border-radius: var(--radius);
 }
 
 .sw-nav-btn {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.76rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-2);
+    color: var(--ink-2);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     padding: 7px 16px;
     cursor: pointer;
     transition: color 120ms ease, background-color 120ms ease;
 }
 
 .sw-nav-btn:hover {
-    color: var(--text);
-    background: var(--surface-2);
+    color: var(--ink);
+    background: var(--paper);
 }
 
 .sw-nav-btn--active {
-    color: var(--text);
-    background: var(--surface-2);
-    border-color: var(--hairline-strong);
-    box-shadow: inset 0 -2px 0 var(--accent);
+    color: var(--ink);
+    background: var(--paper);
+    border-color: var(--ink-3);
+    box-shadow: inset 0 -2px 0 var(--ink);
     font-weight: 600;
 }
 
@@ -241,7 +193,7 @@ a:hover {
 
 .sw-user {
     font-size: 0.86rem;
-    color: var(--text-3);
+    color: var(--ink-3);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -251,14 +203,14 @@ a:hover {
 .sw-link-btn {
     font-size: 0.88rem;
     font-weight: 500;
-    color: var(--text-2) !important;
+    color: var(--ink-2) !important;
     text-decoration: none !important;
     padding: 6px 4px;
     white-space: nowrap;
 }
 
 .sw-link-btn:hover {
-    color: var(--text) !important;
+    color: var(--ink) !important;
 }
 
 .sw-main {
@@ -281,21 +233,20 @@ a:hover {
    Cards & wells
    ============================================================ */
 .sw-card {
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-1);
+    background: var(--sheet);
+    border: 1px solid var(--grid);
+    border-radius: 0;
     padding: 18px 20px;
     min-width: 0;
 }
 
 .panel-title {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--text-3);
+    color: var(--ink-3);
     margin: 0 0 12px 0;
 }
 
@@ -370,22 +321,22 @@ a:hover {
 }
 
 .suggestions-label {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.68rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--text-3);
+    color: var(--ink-3);
     margin-right: 4px;
 }
 
 .suggestion-chip {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.03em;
-    color: var(--text-2);
+    color: var(--ink-2);
     background: transparent;
-    border: 1px solid var(--hairline-strong);
+    border: 1px solid var(--ink-3);
     border-radius: 999px;
     padding: 5px 13px;
     cursor: pointer;
@@ -393,8 +344,8 @@ a:hover {
 }
 
 .suggestion-chip:hover {
-    background: var(--surface-2);
-    color: var(--text);
+    background: var(--paper);
+    color: var(--ink);
 }
 
 .search-status {
@@ -410,13 +361,13 @@ a:hover {
    ============================================================ */
 .form-control,
 .form-select {
-    background-color: var(--well) !important;
-    border: 1px solid var(--hairline-strong) !important;
-    border-radius: var(--radius-md) !important;
+    background-color: var(--sheet) !important;
+    border: 1px solid var(--ink-3) !important;
+    border-radius: var(--radius) !important;
     padding: 9px 13px !important;
     font-size: 0.95rem;
-    font-family: var(--font-ui);
-    color: var(--text) !important;
+    font-family: var(--font);
+    color: var(--ink) !important;
     transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -425,20 +376,20 @@ a:hover {
 }
 
 .form-control::placeholder {
-    color: var(--text-3) !important;
+    color: var(--ink-3) !important;
     opacity: 1;
 }
 
 .form-control:hover,
 .form-select:hover {
-    border-color: var(--text-3) !important;
+    border-color: var(--ink-3) !important;
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-color: var(--accent) !important;
-    box-shadow: 0 0 0 3px rgba(228, 164, 124, 0.35) !important;
-    background-color: var(--well) !important;
+    border-color: var(--ink) !important;
+    box-shadow: 0 0 0 3px var(--ink) !important;
+    background-color: var(--sheet) !important;
     outline: none !important;
 }
 
@@ -452,18 +403,18 @@ a:hover {
     display: block;
     font-size: 0.8rem;
     font-weight: 500;
-    color: var(--text-2);
+    color: var(--ink-2);
     margin-bottom: 5px;
 }
 
 #stock-input {
-    font-family: var(--font-data);
+    font-family: var(--font);
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
 
 #stock-input::placeholder {
-    font-family: var(--font-ui);
+    font-family: var(--font);
     text-transform: none;
     letter-spacing: normal;
 }
@@ -474,17 +425,12 @@ a:hover {
 }
 
 .input-group .form-control {
-    border-radius: var(--radius-md) 0 0 var(--radius-md) !important;
+    border-radius: var(--radius) 0 0 var(--radius) !important;
     border-right: none !important;
 }
 
 .input-group .btn {
-    border-radius: 0 var(--radius-md) var(--radius-md) 0 !important;
-}
-
-/* Native date inputs follow the dark scheme (calendar icon included) */
-input[type="date"].form-control {
-    color-scheme: dark;
+    border-radius: 0 var(--radius) var(--radius) 0 !important;
 }
 
 /* ============================================================
@@ -495,11 +441,11 @@ input[type="date"].form-control {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border-radius: var(--radius-md) !important;
+    border-radius: var(--radius) !important;
     padding: 9px 17px;
     font-weight: 500;
     font-size: 0.9rem;
-    font-family: var(--font-ui);
+    font-family: var(--font);
     cursor: pointer;
     transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     border: 1px solid transparent;
@@ -508,60 +454,60 @@ input[type="date"].form-control {
 
 .sw-btn--primary,
 .btn-primary {
-    background: var(--accent) !important;
-    color: #121310 !important;
-    border: 1px solid var(--accent) !important;
+    background: var(--mark) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--ink) !important;
     font-weight: 600;
 }
 
 .sw-btn--primary:hover,
 .btn-primary:hover {
-    background: var(--accent-bright) !important;
-    border-color: var(--accent-bright) !important;
-    color: #121310 !important;
+    background: var(--mark) !important;
+    border-color: var(--ink) !important;
+    color: var(--ink) !important;
 }
 
 .sw-btn--ghost {
     background: transparent !important;
-    color: var(--text-2) !important;
-    border: 1px solid var(--hairline-strong) !important;
+    color: var(--ink-2) !important;
+    border: 1px solid var(--ink-3) !important;
 }
 
 .sw-btn--ghost:hover {
-    background: var(--accent-bg) !important;
-    border-color: var(--accent-border) !important;
-    color: var(--accent-bright) !important;
+    background: var(--mark) !important;
+    border-color: var(--ink) !important;
+    color: var(--ink) !important;
 }
 
 .sw-btn--danger {
     background: transparent !important;
-    color: var(--text-2) !important;
-    border: 1px solid var(--hairline-strong) !important;
+    color: var(--ink-2) !important;
+    border: 1px solid var(--ink-3) !important;
 }
 
 .sw-btn--danger:hover {
-    background: var(--loss-bg) !important;
-    border-color: var(--loss-border) !important;
+    background: transparent !important;
+    border-color: currentColor !important;
     color: var(--loss) !important;
 }
 
 /* The destructive choice in a confirmation dialog */
 .sw-btn--destructive {
     background: var(--loss) !important;
-    color: #121310 !important;
+    color: var(--sheet) !important;
     border: 1px solid var(--loss) !important;
     font-weight: 600;
 }
 
 .sw-btn--destructive:hover {
-    background: #FF7A75 !important;
-    border-color: #FF7A75 !important;
+    background: var(--loss) !important;
+    border-color: var(--loss) !important;
 }
 
 .sw-btn--sm {
     padding: 5px 12px !important;
     font-size: 0.8rem !important;
-    border-radius: var(--radius-sm) !important;
+    border-radius: var(--radius) !important;
 }
 
 .btn:disabled,
@@ -578,18 +524,18 @@ input[type="date"].form-control {
     height: 32px;
     font-size: 1.05rem;
     line-height: 1;
-    color: var(--text-2);
+    color: var(--ink-2);
     background: transparent;
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--radius-sm);
+    border: 1px solid var(--ink-3);
+    border-radius: var(--radius);
     cursor: pointer;
     transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
 }
 
 .icon-btn:hover {
-    color: var(--accent-bright);
-    background: var(--accent-bg);
-    border-color: var(--accent-border);
+    color: var(--ink);
+    background: var(--mark);
+    border-color: var(--ink);
 }
 
 .link-btn {
@@ -599,14 +545,14 @@ input[type="date"].form-control {
     padding: 2px 4px;
     font: inherit;
     font-weight: 600;
-    color: var(--accent-bright);
+    color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 2px;
     cursor: pointer;
 }
 
 .link-btn:hover {
-    color: var(--text);
+    color: var(--ink);
 }
 
 /* ============================================================
@@ -648,9 +594,9 @@ input[type="date"].form-control {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--well);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-md);
+    background: var(--sheet);
+    border: 1px solid var(--grid);
+    border-radius: var(--radius);
     overflow: hidden;
 }
 
@@ -662,25 +608,25 @@ input[type="date"].form-control {
 }
 
 .logo-monogram {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 1.15rem;
     font-weight: 600;
-    color: var(--accent-bright);
+    color: var(--ink);
 }
 
 .chart-symbol {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 1.4rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: var(--text);
+    color: var(--ink);
     margin: 0;
     line-height: 1.2;
 }
 
 .chart-company-name {
     font-size: 0.88rem;
-    color: var(--text-3);
+    color: var(--ink-3);
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -708,35 +654,35 @@ input[type="date"].form-control {
 }
 
 .price-lg {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-variant-numeric: tabular-nums;
     font-size: 2rem;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: var(--text);
+    color: var(--ink);
     line-height: 1.1;
 }
 
 .price-lg--empty {
-    color: var(--text-3);
+    color: var(--ink-3);
 }
 
 .price-caption {
     text-wrap: balance;
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.72rem;
     letter-spacing: 0.04em;
-    color: var(--text-3);
+    color: var(--ink-3);
     margin-top: 5px;
     min-height: 1.2em;
 }
 
 .caption-muted {
-    color: var(--text-3);
+    color: var(--ink-3);
 }
 
 .caption-warn {
-    color: var(--notice);
+    color: var(--ink);
 }
 
 .readout {
@@ -746,12 +692,12 @@ input[type="date"].form-control {
 }
 
 .readout-period {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--text-3);
+    color: var(--ink-3);
 }
 
 .chip-arrow {
@@ -764,35 +710,35 @@ input[type="date"].form-control {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-variant-numeric: tabular-nums;
     font-size: 0.88rem;
     font-weight: 600;
     padding: 3px 10px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     white-space: nowrap;
 }
 
 .change-chip--up {
     color: var(--gain);
-    background: var(--gain-bg);
+    background: transparent;
 }
 
 .change-chip--down {
-    color: #FF6B66;
-    background: var(--loss-bg);
+    color: var(--loss);
+    background: transparent;
 }
 
 .change-chip--flat {
-    color: var(--text-2);
-    background: rgba(161, 166, 147, 0.12);
+    color: var(--ink-2);
+    background: transparent;
 }
 
 /* Missing data is not a zero change */
 .change-chip--na {
-    color: var(--text-3);
+    color: var(--ink-3);
     background: transparent;
-    border: 1px dashed var(--hairline-strong);
+    border: 1px dashed var(--ink-3);
     font-weight: 500;
 }
 
@@ -813,9 +759,9 @@ input[type="date"].form-control {
     display: flex;
     gap: 2px;
     padding: 3px;
-    background: var(--well);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-md);
+    background: var(--sheet);
+    border: 1px solid var(--grid);
+    border-radius: var(--radius);
     overflow-x: auto;
     max-width: 100%;
     scrollbar-width: none;
@@ -826,14 +772,14 @@ input[type="date"].form-control {
 }
 
 .period-btn {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.03em;
-    color: var(--text-2);
+    color: var(--ink-2);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     padding: 5px 10px;
     cursor: pointer;
     white-space: nowrap;
@@ -843,22 +789,22 @@ input[type="date"].form-control {
 }
 
 .period-btn:hover:not(:disabled) {
-    color: var(--text);
-    background: var(--surface-2);
+    color: var(--ink);
+    background: var(--paper);
 }
 
 /* Periods reaching beyond the available price history (API plan limit or
    recent listing) render disabled, with the tooltip explaining why. */
 .period-btn:disabled {
-    color: var(--text-3);
+    color: var(--ink-3);
     opacity: 0.45;
     cursor: not-allowed;
 }
 
 .period-btn--active {
-    color: var(--text);
-    background: var(--surface-2);
-    border-color: var(--hairline-strong);
+    color: var(--ink);
+    background: var(--paper);
+    border-color: var(--ink-3);
     font-weight: 600;
 }
 
@@ -908,11 +854,11 @@ input[type="date"].form-control {
 }
 
 .js-plotly-plot .plotly .modebar-btn path {
-    fill: var(--text-3) !important;
+    fill: var(--ink-3) !important;
 }
 
 .js-plotly-plot .plotly .modebar-btn:hover path {
-    fill: var(--accent-bright) !important;
+    fill: var(--ink) !important;
 }
 
 .plotly-graph-div,
@@ -936,29 +882,29 @@ input[type="date"].form-control {
 }
 
 .stat-cell {
-    background: var(--well);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-md);
+    background: var(--sheet);
+    border: 1px solid var(--grid);
+    border-radius: var(--radius);
     padding: 11px 14px;
     min-width: 0;
 }
 
 .stat-label {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-3);
+    color: var(--ink-3);
     margin-bottom: 5px;
 }
 
 .stat-value {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-variant-numeric: tabular-nums;
     font-size: 1.02rem;
     font-weight: 600;
-    color: var(--text);
+    color: var(--ink);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -974,17 +920,17 @@ input[type="date"].form-control {
 }
 
 .stat-value--na {
-    color: var(--text-3);
+    color: var(--ink-3);
 }
 
 .stat-note {
     font-size: 0.75rem;
-    color: var(--text-3);
+    color: var(--ink-3);
     margin-top: 4px;
 }
 
 .stat-value a {
-    color: var(--accent-bright);
+    color: var(--ink);
     text-decoration: none;
     font-weight: 500;
 }
@@ -994,12 +940,12 @@ input[type="date"].form-control {
 }
 
 .about-section {
-    border-top: 1px solid var(--hairline);
+    border-top: 1px solid var(--grid);
     padding-top: 14px;
 }
 
 .about-text {
-    color: var(--text-2);
+    color: var(--ink-2);
     line-height: 1.65;
     font-size: 0.9rem;
     margin: 0;
@@ -1021,7 +967,7 @@ input[type="date"].form-control {
     appearance: none;
     background: transparent;
     border: 0;
-    color: var(--accent-bright);
+    color: var(--ink);
     cursor: pointer;
     font: inherit;
     font-size: 0.84rem;
@@ -1031,7 +977,7 @@ input[type="date"].form-control {
 }
 
 .about-toggle:hover {
-    color: var(--text);
+    color: var(--ink);
     text-decoration: underline;
 }
 
@@ -1049,9 +995,9 @@ input[type="date"].form-control {
 .create-watchlist-form {
     padding: 12px;
     margin-bottom: 12px;
-    background: var(--well);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-md);
+    background: var(--sheet);
+    border: 1px solid var(--grid);
+    border-radius: var(--radius);
 }
 
 .create-watchlist-form .link-btn {
@@ -1070,8 +1016,8 @@ input[type="date"].form-control {
     justify-content: space-between;
     gap: 10px;
     padding: 0 0 12px;
-    border-bottom: 1px solid var(--hairline);
-    background: var(--surface);
+    border-bottom: 1px solid var(--grid);
+    background: var(--sheet);
 }
 
 .watchlist-name {
@@ -1080,7 +1026,7 @@ input[type="date"].form-control {
     gap: 10px;
     font-weight: 600;
     font-size: 0.94rem;
-    color: var(--text);
+    color: var(--ink);
     margin: 0;
     min-width: 0;
     overflow: hidden;
@@ -1093,7 +1039,7 @@ input[type="date"].form-control {
     width: 3px;
     height: 16px;
     flex: none;
-    background: var(--accent);
+    background: var(--mark);
     border-radius: 2px;
 }
 
@@ -1110,7 +1056,7 @@ input[type="date"].form-control {
 }
 
 .watchlist-row + .watchlist-row {
-    border-top: 1px solid var(--hairline);
+    border-top: 1px solid var(--grid);
 }
 
 /* The ticker row itself is the selection control */
@@ -1123,27 +1069,33 @@ input[type="date"].form-control {
     gap: 10px;
     padding: 9px 10px;
     text-align: left;
-    color: var(--text);
+    color: var(--ink);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     cursor: pointer;
     font: inherit;
     transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .watchlist-select:hover {
-    background: var(--surface-2);
+    background: var(--paper);
+}
+
+/* Red and green lose their contrast on yellow; the arrow carries direction */
+.watchlist-select--active .change-chip,
+.watchlist-select--active .watchlist-company {
+    color: var(--ink);
 }
 
 .watchlist-select--active {
-    background: var(--accent-bg);
+    background: var(--mark);
     border-color: transparent;
-    box-shadow: inset 2px 0 0 var(--accent);
+    box-shadow: inset 2px 0 0 var(--ink);
 }
 
 .watchlist-select--active:hover {
-    background: rgba(228, 164, 124, 0.18);
+    background: var(--mark);
 }
 
 .watchlist-row-info {
@@ -1154,15 +1106,15 @@ input[type="date"].form-control {
 }
 
 .watchlist-ticker {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-weight: 600;
     font-size: 0.9rem;
-    color: var(--text);
+    color: var(--ink);
 }
 
 .watchlist-company {
     font-size: 0.78rem;
-    color: var(--text-3);
+    color: var(--ink-3);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1178,22 +1130,22 @@ input[type="date"].form-control {
 }
 
 .watchlist-price {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-variant-numeric: tabular-nums;
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--text);
+    color: var(--ink);
 }
 
 .watchlist-price--empty {
-    color: var(--text-3);
+    color: var(--ink-3);
     font-weight: 500;
 }
 
 .row-date {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.68rem;
-    color: var(--notice);
+    color: var(--ink);
 }
 
 .row-remove {
@@ -1205,27 +1157,27 @@ input[type="date"].form-control {
     justify-content: center;
     font-size: 1.1rem;
     line-height: 1;
-    color: var(--text-3);
+    color: var(--ink-3);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     cursor: pointer;
     transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
 }
 
 .row-remove:hover {
     color: var(--loss);
-    background: var(--loss-bg);
-    border-color: var(--loss-border);
+    background: transparent;
+    border-color: currentColor;
 }
 
 .market-status {
     text-wrap: balance;
     margin-top: 10px;
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.7rem;
     letter-spacing: 0.03em;
-    color: var(--text-3);
+    color: var(--ink-3);
 }
 
 .market-status:empty {
@@ -1237,22 +1189,22 @@ input[type="date"].form-control {
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
-    font-family: var(--font-ui);
+    font-family: var(--font);
     font-size: 0.86rem;
     letter-spacing: 0;
     line-height: 1.45;
 }
 
 .status-line--error {
-    color: var(--text);
-    background: var(--notice-bg);
-    border: 1px solid var(--notice-border);
-    border-radius: var(--radius-md);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
     padding: 8px 12px;
 }
 
 .status-icon {
-    color: var(--notice);
+    color: var(--ink);
 }
 
 /* ============================================================
@@ -1260,44 +1212,44 @@ input[type="date"].form-control {
    ============================================================ */
 .Select-control,
 .dark-dropdown .Select-control {
-    background: var(--well) !important;
-    border: 1px solid var(--hairline-strong) !important;
-    border-radius: var(--radius-md) !important;
+    background: var(--sheet) !important;
+    border: 1px solid var(--ink-3) !important;
+    border-radius: var(--radius) !important;
     min-height: 40px;
     font-size: 0.92rem;
-    color: var(--text) !important;
+    color: var(--ink) !important;
     transition: border-color 150ms ease;
 }
 
 .Select-control:hover {
-    border-color: var(--text-3) !important;
+    border-color: var(--ink-3) !important;
 }
 
 .is-focused:not(.is-open) > .Select-control {
-    border-color: var(--accent) !important;
-    box-shadow: 0 0 0 3px rgba(228, 164, 124, 0.35) !important;
+    border-color: var(--ink) !important;
+    box-shadow: 0 0 0 3px var(--ink) !important;
 }
 
 .Select--single > .Select-control .Select-value,
 .Select-value-label {
-    color: var(--text) !important;
+    color: var(--ink) !important;
     line-height: 38px !important;
 }
 
 .Select-placeholder {
-    color: var(--text-3) !important;
+    color: var(--ink-3) !important;
     line-height: 38px !important;
 }
 
 .Select-input > input {
-    color: var(--text) !important;
+    color: var(--ink) !important;
 }
 
 .Select-menu-outer {
-    background: var(--surface) !important;
-    border: 1px solid var(--hairline-strong) !important;
-    border-radius: var(--radius-md) !important;
-    box-shadow: var(--shadow-2) !important;
+    background: var(--sheet) !important;
+    border: 1px solid var(--ink-3) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-float) !important;
     margin-top: 4px;
     overflow: hidden;
     z-index: 20 !important;
@@ -1306,7 +1258,7 @@ input[type="date"].form-control {
 .Select-option,
 .VirtualizedSelectOption {
     background: transparent !important;
-    color: var(--text) !important;
+    color: var(--ink) !important;
     padding: 9px 14px !important;
     font-size: 0.9rem;
 }
@@ -1314,26 +1266,26 @@ input[type="date"].form-control {
 .Select-option:hover,
 .Select-option.is-focused,
 .VirtualizedSelectFocusedOption {
-    background: var(--accent-bg) !important;
-    color: var(--accent-bright) !important;
+    background: var(--mark) !important;
+    color: var(--ink) !important;
 }
 
 .Select-option.is-selected {
-    background: var(--accent-bg) !important;
-    color: var(--accent-bright) !important;
+    background: var(--mark) !important;
+    color: var(--ink) !important;
     font-weight: 600;
 }
 
 .Select-arrow-zone,
 .Select-clear-zone {
-    color: var(--text-3) !important;
+    color: var(--ink-3) !important;
 }
 
 /* dcc.Dropdown in Dash 3 */
 .dash-dropdown .Select-control,
 .dash-dropdown-trigger {
-    background: var(--well) !important;
-    color: var(--text) !important;
+    background: var(--sheet) !important;
+    color: var(--ink) !important;
 }
 
 /* ============================================================
@@ -1358,12 +1310,12 @@ input[type="date"].form-control {
 .empty-state-title {
     font-size: 0.95rem;
     font-weight: 500;
-    color: var(--text-2);
+    color: var(--ink-2);
 }
 
 .empty-state-sub {
     font-size: 0.85rem;
-    color: var(--text-3);
+    color: var(--ink-3);
     margin-top: 6px;
     max-width: 34ch;
 }
@@ -1382,21 +1334,21 @@ input[type="date"].form-control {
 
 .skeleton {
     display: block;
-    border-radius: var(--radius-sm);
-    background: linear-gradient(90deg, var(--surface-2) 0%, #34382E 50%, var(--surface-2) 100%);
+    border-radius: var(--radius);
+    background: linear-gradient(90deg, var(--paper) 0%, var(--grid) 50%, var(--paper) 100%);
     background-size: 480px 100%;
     animation: sw-shimmer 1.4s ease-in-out infinite;
 }
 
 .skeleton--block {
     width: 100%;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius);
 }
 
 .skeleton--logo {
     width: 44px;
     height: 44px;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius);
     flex: none;
 }
 
@@ -1417,9 +1369,9 @@ input[type="date"].form-control {
     align-items: center;
     justify-content: space-between;
     padding: 12px 12px;
-    background: var(--well);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-sm);
+    background: var(--sheet);
+    border: 1px solid var(--grid);
+    border-radius: var(--radius);
 }
 
 .skeleton-cell {
@@ -1447,16 +1399,16 @@ input[type="date"].form-control {
     align-items: center;
     gap: 7px;
     padding: 4px 11px;
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent-bright);
-    background: rgba(21, 23, 18, 0.92);
-    border: 1px solid var(--accent-border);
+    color: var(--ink);
+    background: var(--sheet);
+    border: 1px solid var(--ink);
     border-radius: 999px;
-    box-shadow: var(--shadow-2);
+    box-shadow: var(--shadow-float);
     z-index: 5;
 }
 
@@ -1464,7 +1416,7 @@ input[type="date"].form-control {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--accent-bright);
+    background: var(--mark);
     animation: sw-pulse 1s ease-in-out infinite;
 }
 
@@ -1495,41 +1447,38 @@ input[type="date"].form-control {
 
 .toast-stack .toast {
     pointer-events: auto;
-    background: var(--surface) !important;
-    border: 1px solid var(--hairline-strong) !important;
-    border-radius: var(--radius-md) !important;
-    box-shadow: var(--shadow-2) !important;
-    color: var(--text) !important;
+    background: var(--sheet) !important;
+    border: 1px solid var(--ink-3) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-float) !important;
+    color: var(--ink) !important;
     min-width: 260px;
     max-width: 360px;
 }
 
 .toast-stack .toast-header {
     background: transparent !important;
-    border-bottom: 1px solid var(--hairline) !important;
-    color: var(--text) !important;
+    border-bottom: 1px solid var(--grid) !important;
+    color: var(--ink) !important;
     font-weight: 600;
 }
 
 .toast-stack .toast-body {
-    color: var(--text-2) !important;
+    color: var(--ink-2) !important;
 }
 
-.toast-stack .btn-close {
-    filter: invert(1) grayscale(1);
-}
 
 .sw-modal .modal-content {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-2);
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--ink-3);
+    border-radius: 0;
+    box-shadow: var(--shadow-float);
 }
 
 .sw-modal .modal-header,
 .sw-modal .modal-footer {
-    border-color: var(--hairline);
+    border-color: var(--grid);
 }
 
 .sw-modal .modal-title {
@@ -1537,23 +1486,20 @@ input[type="date"].form-control {
     font-weight: 600;
 }
 
-.sw-modal .btn-close {
-    filter: invert(1) grayscale(1);
-}
 
 .sw-modal .modal-body p {
     margin: 0 0 8px;
-    color: var(--text-2);
+    color: var(--ink-2);
 }
 
 .sw-modal .confirm-subject {
-    font-family: var(--font-data);
-    color: var(--text) !important;
+    font-family: var(--font);
+    color: var(--ink) !important;
 }
 
 .sw-modal .confirm-note {
     font-size: 0.88rem;
-    color: var(--text-3) !important;
+    color: var(--ink-3) !important;
 }
 
 .modal-backdrop.show {
@@ -1575,22 +1521,22 @@ input[type="date"].form-control {
 .coverage-note {
     margin: 12px 0 0;
     font-size: 0.84rem;
-    color: var(--text-3);
+    color: var(--ink-3);
 }
 
 .coverage-note--partial {
-    color: var(--notice);
+    color: var(--ink);
 }
 
 .partial-badge {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.66rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--notice);
-    background: var(--notice-bg);
-    border: 1px solid var(--notice-border);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--ink);
     border-radius: 999px;
     padding: 2px 8px;
 }
@@ -1612,14 +1558,14 @@ input[type="date"].form-control {
 }
 
 .pl-loss {
-    color: #FF6B66 !important;
+    color: var(--loss) !important;
 }
 
 /* Wide tables scroll sideways inside their card; the page never does */
 .table-scroll {
     overflow-x: auto;
     max-width: 100%;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
 }
 
 .portfolio-table {
@@ -1631,13 +1577,13 @@ input[type="date"].form-control {
 .portfolio-table th,
 .portfolio-table td {
     padding: 11px 12px;
-    border-bottom: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--grid);
     vertical-align: middle;
 }
 
 .portfolio-table thead th {
-    color: var(--text-3);
-    font-family: var(--font-data);
+    color: var(--ink-3);
+    font-family: var(--font);
     font-size: 0.68rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1650,7 +1596,7 @@ input[type="date"].form-control {
 
 .portfolio-table tbody td,
 .portfolio-table tbody th {
-    color: var(--text);
+    color: var(--ink);
     font-weight: 400;
 }
 
@@ -1661,7 +1607,7 @@ input[type="date"].form-control {
 
 .portfolio-table .num {
     text-align: right;
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-variant-numeric: tabular-nums;
     font-size: 0.85rem;
     white-space: nowrap;
@@ -1695,7 +1641,7 @@ input[type="date"].form-control {
 }
 
 .invite-card .invite-copy {
-    color: var(--text-2);
+    color: var(--ink-2);
     font-size: 0.92rem;
     margin: 0 0 14px;
 }
@@ -1711,9 +1657,9 @@ input[type="date"].form-control {
     list-style: none;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-md);
-    background: var(--well);
+    border: 1px solid var(--grid);
+    border-radius: var(--radius);
+    background: var(--sheet);
     overflow: hidden;
 }
 
@@ -1723,7 +1669,7 @@ input[type="date"].form-control {
     justify-content: space-between;
     gap: 10px;
     padding: 9px 12px;
-    border-bottom: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--grid);
 }
 
 .txn-row:last-child {
@@ -1739,34 +1685,34 @@ input[type="date"].form-control {
 }
 
 .txn-side {
-    font-family: var(--font-data);
+    font-family: var(--font);
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     padding: 2px 8px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
 }
 
 .txn-side--buy {
     color: var(--gain);
-    background: var(--gain-bg);
-    border: 1px solid var(--gain-border);
+    background: transparent;
+    border: 1px solid currentColor;
 }
 
 .txn-side--sell {
-    color: #FF6B66;
-    background: var(--loss-bg);
-    border: 1px solid var(--loss-border);
+    color: var(--loss);
+    background: transparent;
+    border: 1px solid currentColor;
 }
 
 .txn-detail {
-    color: var(--text-2);
-    font-family: var(--font-data);
+    color: var(--ink-2);
+    font-family: var(--font);
     font-size: 0.84rem;
 }
 
 .txn-date {
-    color: var(--text-3);
+    color: var(--ink-3);
     font-size: 0.8rem;
 }
 
@@ -1779,21 +1725,21 @@ input[type="date"].form-control {
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--bg);
+    background: var(--paper);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--hairline-strong);
+    background: var(--ink-3);
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--text-3);
+    background: var(--ink-3);
 }
 
 ::selection {
-    background: rgba(228, 164, 124, 0.35);
-    color: var(--text);
+    background: var(--mark);
+    color: var(--ink);
 }
 
 /* Financial hierarchy: one lead total, quieter supporting facts. */
@@ -1809,7 +1755,7 @@ input[type="date"].form-control {
     padding: 8px 20px;
 }
 .portfolio-stat-grid .stat-cell:first-child { padding-left: 0; }
-.portfolio-stat-grid .stat-cell + .stat-cell { border-left: 1px solid var(--hairline); }
+.portfolio-stat-grid .stat-cell + .stat-cell { border-left: 1px solid var(--grid); }
 .portfolio-stat-grid .stat-value {
     white-space: normal;
     overflow: visible;
@@ -1836,10 +1782,10 @@ input[type="date"].form-control {
 .details-card .stat-cell--metadata {
     grid-column: span 2;
     padding-top: 14px;
-    border-top: 1px solid var(--hairline);
+    border-top: 1px solid var(--grid);
 }
 .details-card .stat-cell--metadata .stat-value {
-    font-family: var(--font-ui);
+    font-family: var(--font);
     font-size: 0.88rem;
     font-weight: 400;
 }
@@ -1854,7 +1800,7 @@ input[type="date"].form-control {
     .portfolio-stat-grid .stat-cell { padding: 12px 0; }
     .portfolio-stat-grid .stat-cell + .stat-cell {
         border-left: 0;
-        border-top: 1px solid var(--hairline);
+        border-top: 1px solid var(--grid);
     }
     .details-card .stat-grid { grid-template-columns: minmax(0, 1fr); }
     .details-card .stat-cell--metadata { grid-column: auto; }
@@ -1958,8 +1904,8 @@ input[type="date"].form-control {
         bottom: 12px;
         transform: translateX(-50%);
         z-index: 1045;
-        background: #221E12;
-        box-shadow: var(--shadow-2);
+        background: var(--sheet);
+        box-shadow: var(--shadow-float);
     }
 
     .sw-app--demo .sw-main {

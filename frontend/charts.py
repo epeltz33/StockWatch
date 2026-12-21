@@ -15,29 +15,25 @@ from dash import html
 from plotly.subplots import make_subplots
 
 from app.services.stock_services import EASTERN_TZ
+from frontend import theme
 
 # Figure palette only — UI chrome is styled by assets/custom.css classes.
-# Gain/loss color is reserved for market data; accent is UI-interactive only.
 COLORS = {
-    "text": "#F2EFE5",
-    "text_secondary": "#C4C5B8",
-    "text_muted": "#A1A693",
-    "gain": "#2FBF71",
-    "loss": "#FF6B66",
-    "flat": "#A1A693",
-    "accent": "#E4A47C",
-    "grid": "rgba(80, 87, 70, 0.35)",
-    "spike": "rgba(161, 166, 147, 0.55)",
-    "hover_bg": "rgba(27, 29, 24, 0.96)",
-    "hover_border": "#505746",
-    "volume_flat": "rgba(161, 166, 147, 0.30)",
-    "volume_up": "rgba(47, 191, 113, 0.35)",
-    "volume_down": "rgba(255, 107, 102, 0.35)",
+    "text": theme.INK,
+    "text_secondary": theme.INK_2,
+    "text_muted": theme.INK_3,
+    "gain": theme.GAIN,
+    "loss": theme.LOSS,
+    "flat": theme.INK_3,
+    "accent": theme.INK,
+    "grid": theme.GRID,
+    "spike": theme.INK_3,
+    "hover_bg": theme.SHEET,
+    "hover_border": theme.INK,
+    "volume_flat": theme.VOLUME,
+    "volume_up": theme.VOLUME,
+    "volume_down": theme.VOLUME,
 }
-
-FONT_UI = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-
-FONT_DATA = "'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace"
 
 PERIODS = ["1D", "5D", "1M", "6M", "YTD", "1Y", "5Y", "10Y", "MAX"]
 
@@ -355,11 +351,11 @@ def _base_layout():
     # stylesheet sets per breakpoint so details stay within reach below it.
     return dict(
         title=None,
-        template="plotly_dark",
+        template="plotly_white",
         margin=dict(l=10, r=55, t=10, b=25),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color=COLORS["text"], family=FONT_UI),
+        font=dict(color=COLORS["text"], family=theme.FONT),
         autosize=True,
         showlegend=False,
     )
@@ -507,7 +503,7 @@ def create_stock_chart_figure(df, symbol, period=None):
         hoverlabel=dict(
             bgcolor=COLORS["hover_bg"],
             font_size=13,
-            font_family=FONT_DATA,
+            font_family=theme.FONT,
             bordercolor=COLORS["hover_border"],
             font_color=COLORS["text"],
         ),
@@ -519,7 +515,7 @@ def create_stock_chart_figure(df, symbol, period=None):
         gridwidth=1,
         gridcolor=COLORS["grid"],
         showline=False,
-        tickfont=dict(size=11, color=COLORS["text_muted"], family=FONT_DATA),
+        tickfont=dict(size=11, color=COLORS["text_muted"], family=theme.FONT),
         tickprefix="$",
         tickformat=",.0f",
         side="right",
@@ -562,7 +558,7 @@ def create_stock_chart_figure(df, symbol, period=None):
     xaxis_options = dict(
         showgrid=False,
         showline=False,
-        tickfont=dict(size=10, color=COLORS["text_muted"], family=FONT_DATA),
+        tickfont=dict(size=10, color=COLORS["text_muted"], family=theme.FONT),
         row=2,
         col=1,
         **spike_options,

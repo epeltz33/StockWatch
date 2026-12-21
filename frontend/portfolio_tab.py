@@ -16,19 +16,14 @@ from dash import Input, Output, State, callback_context, dcc, html, no_update
 from dash.exceptions import PreventUpdate
 
 from app.services.portfolio_services import PortfolioError
+from frontend import theme
 from frontend.charts import format_bar_date
 from frontend.data_sources import ReadOnlyDemoError
 from frontend.shell import empty_state, list_skeleton, loading, stat_skeleton, toast
 
 logger = logging.getLogger(__name__)
 
-# Mirrors the figure palette in dashboard.py / custom.css tokens
-GAIN = "#2FBF71"
-LOSS = "#FF6B66"
-TEXT = "#F2EFE5"
-TEXT_MUTED = "#A1A693"
-SURFACE = "#1B1D18"
-PIE_PALETTE = ["#E4A47C", "#A1B293", "#D6C9A3", "#AC9182", "#7F9990", "#C7AA87", "#E3DED0"]
+PIE_PALETTE = [theme.INK, theme.INK_3, theme.VOLUME, theme.GRID]
 UNAVAILABLE = "Unavailable"
 
 
@@ -389,9 +384,9 @@ def build_allocation_chart(summary):
             labels=[a["symbol"] for a in allocations],
             values=[float(a["value"]) for a in allocations],
             hole=0.55,
-            marker={"colors": PIE_PALETTE, "line": {"color": SURFACE, "width": 2}},
+            marker={"colors": PIE_PALETTE, "line": {"color": theme.SHEET, "width": 2}},
             textinfo="label+percent",
-            textfont={"color": "#121310", "size": 12},
+            textfont={"color": theme.SHEET, "size": 12},
             hovertemplate="%{label}: $%{value:,.2f} (%{percent})<extra></extra>",
             sort=False,
         )
@@ -402,7 +397,7 @@ def build_allocation_chart(summary):
         autosize=True,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font={"color": TEXT_MUTED},
+        font={"color": theme.INK_3},
     )
     note = None
     if summary.get("is_partial"):
