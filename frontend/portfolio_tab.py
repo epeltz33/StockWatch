@@ -9,21 +9,19 @@ app.services.portfolio_services.
 
 import logging
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 
 import dash_bootstrap_components as dbc
-import plotly.graph_objs as go
 from dash import Input, Output, State, callback_context, dcc, html, no_update
 from dash.exceptions import PreventUpdate
 
 from app.services.portfolio_services import PortfolioError
-from frontend import theme
 from frontend.charts import format_bar_date
 from frontend.data_sources import ReadOnlyDemoError
 from frontend.shell import empty_state, list_skeleton, loading, stat_skeleton, toast
 
 logger = logging.getLogger(__name__)
 
-PIE_PALETTE = [theme.INK, theme.INK_3, theme.VOLUME, theme.GRID]
 UNAVAILABLE = "Unavailable"
 
 
@@ -44,6 +42,12 @@ def format_quantity(value):
     if "." in text:
         text = text.rstrip("0").rstrip(".")
     return text
+
+
+def format_weight(weight):
+    """A share of the portfolio: 0.4157 -> '41.6%'. Tiny holdings aren't zero."""
+    percent = (weight * 100).quantize(Decimal("0.1"), ROUND_HALF_UP)
+    return f"{percent}%" if percent else "<0.1%"
 
 
 def _pl_class(value, base="stat-value"):
@@ -369,6 +373,7 @@ def build_positions_table(positions, editable=True):
 
 
 def build_allocation_chart(summary):
+    """Each priced holding's share of market value, largest first."""
     allocations = summary["allocations"]
     if not allocations:
         return empty_state(
@@ -379,26 +384,20 @@ def build_allocation_chart(summary):
             else None,
         )
 
-    figure = go.Figure(
-        go.Pie(
-            labels=[a["symbol"] for a in allocations],
-            values=[float(a["value"]) for a in allocations],
-            hole=0.55,
-            marker={"colors": PIE_PALETTE, "line": {"color": theme.SHEET, "width": 2}},
-            textinfo="label+percent",
-            textfont={"color": theme.SHEET, "size": 12},
-            hovertemplate="%{label}: $%{value:,.2f} (%{percent})<extra></extra>",
-            sort=False,
+    rows = [
+        html.Li(
+            [
+                html.Span(a["symbol"], className="allocation-symbol"),
+                html.Span(
+                    html.Span(style={"width": f"{float(a['weight']) * 100:.2f}%"}),
+                    className="allocation-track",
+                    **{"aria-hidden": "true"},
+                ),
+                html.Span(format_weight(a["weight"]), className="allocation-weight"),
+            ]
         )
-    )
-    figure.update_layout(
-        showlegend=False,
-        margin={"l": 10, "r": 10, "t": 10, "b": 10},
-        autosize=True,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font={"color": theme.INK_3},
-    )
+        for a in sorted(allocations, key=lambda a: a["weight"], reverse=True)
+    ]
     note = None
     if summary.get("is_partial"):
         note = html.P(
@@ -407,12 +406,7 @@ def build_allocation_chart(summary):
         )
     return html.Div(
         [
-            dcc.Graph(
-                figure=figure,
-                config={"displayModeBar": False, "responsive": True},
-                responsive=True,
-                className="allocation-graph",
-            ),
+            html.Ul(rows, className="allocation-bars"),
             note,
         ]
     )
@@ -431,11 +425,10 @@ def build_transactions_list(transactions, editable=True):
 
     rows = []
     for txn in transactions:
-        side_class = "txn-side txn-side--buy" if txn.side == "BUY" else "txn-side txn-side--sell"
         row = [
             html.Div(
                 [
-                    html.Span(txn.side, className=side_class),
+                    html.Span("Bought" if txn.side == "BUY" else "Sold", className="txn-side"),
                     html.Span(txn.stock.symbol, className="watchlist-ticker"),
                     html.Span(
                         f"{format_quantity(txn.quantity)} @ {_money(txn.price)}",
