@@ -17,24 +17,6 @@ from plotly.subplots import make_subplots
 from app.services.stock_services import EASTERN_TZ
 from frontend import theme
 
-# Figure palette only — UI chrome is styled by assets/custom.css classes.
-COLORS = {
-    "text": theme.INK,
-    "text_secondary": theme.INK_2,
-    "text_muted": theme.INK_3,
-    "gain": theme.GAIN,
-    "loss": theme.LOSS,
-    "flat": theme.INK_3,
-    "accent": theme.INK,
-    "grid": theme.GRID,
-    "spike": theme.INK_3,
-    "hover_bg": theme.SHEET,
-    "hover_border": theme.INK,
-    "volume_flat": theme.VOLUME,
-    "volume_up": theme.VOLUME,
-    "volume_down": theme.VOLUME,
-}
-
 PERIODS = ["1D", "5D", "1M", "6M", "YTD", "1Y", "5Y", "10Y", "MAX"]
 
 PERIOD_LOOKBACK_DAYS = {
@@ -329,23 +311,6 @@ def _span_days(df):
     return (last - first).days
 
 
-def _hex_to_rgba(hex_color, alpha):
-    """'#RRGGBB' -> 'rgba(r, g, b, a)'."""
-    hex_color = hex_color.lstrip("#")
-    r, g, b = (int(hex_color[i : i + 2], 16) for i in (0, 2, 4))
-    return f"rgba({r}, {g}, {b}, {alpha})"
-
-
-def _direction_color(df, is_intraday):
-    """Gain green when the period is up, loss red when down, muted when flat."""
-    abs_change, _ = period_price_change(df, is_intraday=is_intraday)
-    if abs_change > 0:
-        return COLORS["gain"]
-    if abs_change < 0:
-        return COLORS["loss"]
-    return COLORS["flat"]
-
-
 def _base_layout():
     # No fixed height: the graph fills its container, whose height the
     # stylesheet sets per breakpoint so details stay within reach below it.
@@ -355,7 +320,7 @@ def _base_layout():
         margin=dict(l=10, r=55, t=10, b=25),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color=COLORS["text"], family=theme.FONT),
+        font=dict(color=theme.INK, family=theme.FONT),
         autosize=True,
         showlegend=False,
     )
@@ -371,11 +336,12 @@ def blank_figure():
 
 
 def create_stock_chart_figure(df, symbol, period=None):
-    """Price line + gradient band (top) and volume bars (bottom), shared x-axis.
+    """Price line (top) and volume bars (bottom), shared x-axis.
 
-    The line, gradient, and volume tints take the period's gain/loss color so
-    the chart itself reads direction. Y-axes sit on the right; the custom Dash
-    period buttons are the sole period control (no Plotly rangeselector).
+    The line is plain ink, with straight segments so it never draws a price
+    that wasn't a close; the change readout above the chart carries direction.
+    Y-axes sit on the right; the custom Dash period buttons are the sole
+    period control (no Plotly rangeselector).
     """
     is_intraday = period == "1D"
 
@@ -400,7 +366,7 @@ def create_stock_chart_figure(df, symbol, period=None):
             xref="paper",
             yref="paper",
             showarrow=False,
-            font=dict(size=14, color=COLORS["text_muted"]),
+            font=dict(size=14, color=theme.INK_3),
         )
         fig.update_layout(**_base_layout())
         fig.update_xaxes(visible=False)
@@ -414,7 +380,6 @@ def create_stock_chart_figure(df, symbol, period=None):
         else "<b>%{x|%b %d, %Y}</b><br>$%{y:.2f}<extra></extra>"
     )
 
-    line_color = _direction_color(df, is_intraday)
     price_range = _price_axis_range(df)
 
     # --- price line (kept as fig.data[0]) ---
@@ -423,7 +388,7 @@ def create_stock_chart_figure(df, symbol, period=None):
             x=df[x_col],
             y=df["close"],
             mode="lines",
-            line=dict(color=line_color, width=2, shape="spline"),
+            line=dict(color=theme.INK, width=2),
             name="Price",
             hovertemplate=price_hovertemplate,
         ),
@@ -431,61 +396,13 @@ def create_stock_chart_figure(df, symbol, period=None):
         col=1,
     )
 
-    # --- gradient band between the visible lower bound and the price line ---
-    # Plotly's fill gradient spans the fill's bounding box, so an invisible
-    # baseline at the clamped axis floor keeps the fade inside the visible band
-    # instead of stretching down to zero.
-    if len(df) >= 2:
-        baseline_y = price_range[0] if price_range else float(df["close"].min())
-        fig.add_trace(
-            go.Scatter(
-                x=df[x_col],
-                y=[baseline_y] * len(df),
-                mode="lines",
-                line=dict(width=0),
-                hoverinfo="skip",
-                showlegend=False,
-            ),
-            row=1,
-            col=1,
-        )
-        fig.add_trace(
-            go.Scatter(
-                x=df[x_col],
-                y=df["close"],
-                mode="lines",
-                line=dict(width=0, shape="spline"),
-                fill="tonexty",
-                fillgradient=dict(
-                    type="vertical",
-                    colorscale=[
-                        [0.0, _hex_to_rgba(line_color, 0.0)],
-                        [1.0, _hex_to_rgba(line_color, 0.22)],
-                    ],
-                ),
-                hoverinfo="skip",
-                showlegend=False,
-            ),
-            row=1,
-            col=1,
-        )
-
     # --- volume bars (subtle, no axis labels) ---
     if "volume" in df.columns and df["volume"].notna().any():
-        colors = [
-            COLORS["volume_flat"]
-            if i == 0
-            else COLORS["volume_up"]
-            if df["close"].iloc[i] >= df["close"].iloc[i - 1]
-            else COLORS["volume_down"]
-            for i in range(len(df))
-        ]
-
         fig.add_trace(
             go.Bar(
                 x=df[x_col],
                 y=df["volume"],
-                marker_color=colors,
+                marker_color=theme.VOLUME,
                 name="Volume",
                 hovertemplate=(
                     "<b>%{x|%I:%M %p}</b><br>Vol: %{y:,.0f}<extra></extra>"
@@ -501,11 +418,11 @@ def create_stock_chart_figure(df, symbol, period=None):
         **_base_layout(),
         hovermode="x unified",
         hoverlabel=dict(
-            bgcolor=COLORS["hover_bg"],
+            bgcolor=theme.SHEET,
             font_size=13,
             font_family=theme.FONT,
-            bordercolor=COLORS["hover_border"],
-            font_color=COLORS["text"],
+            bordercolor=theme.INK,
+            font_color=theme.INK,
         ),
         bargap=0.3,
     )
@@ -513,9 +430,9 @@ def create_stock_chart_figure(df, symbol, period=None):
     price_yaxis_options = dict(
         showgrid=True,
         gridwidth=1,
-        gridcolor=COLORS["grid"],
+        gridcolor=theme.GRID,
         showline=False,
-        tickfont=dict(size=11, color=COLORS["text_muted"], family=theme.FONT),
+        tickfont=dict(size=11, color=theme.INK_3, family=theme.FONT),
         tickprefix="$",
         tickformat=",.0f",
         side="right",
@@ -541,13 +458,13 @@ def create_stock_chart_figure(df, symbol, period=None):
         spikesnap="cursor",
         spikethickness=1,
         spikedash="dot",
-        spikecolor=COLORS["spike"],
+        spikecolor=theme.INK_3,
     )
     # price x-axis — hide ticks (shared with volume below), crosshair spike on
     fig.update_xaxes(
         showgrid=True,
         gridwidth=1,
-        gridcolor=COLORS["grid"],
+        gridcolor=theme.GRID,
         showline=False,
         showticklabels=False,
         row=1,
@@ -558,7 +475,7 @@ def create_stock_chart_figure(df, symbol, period=None):
     xaxis_options = dict(
         showgrid=False,
         showline=False,
-        tickfont=dict(size=10, color=COLORS["text_muted"], family=theme.FONT),
+        tickfont=dict(size=10, color=theme.INK_3, family=theme.FONT),
         row=2,
         col=1,
         **spike_options,

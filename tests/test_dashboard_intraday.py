@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from app.services import stock_services
-from frontend import charts
+from frontend import charts, theme
 
 
 def _agg(timestamp, open_, high, low, close, volume):
@@ -327,3 +327,14 @@ def test_intraday_readout_without_bars_is_unavailable_not_zero():
     readout = charts.build_change_readout(None, None, "1D")
     assert "change-chip--na" in readout[0].className
     assert "0.00" not in str(readout[0].children)
+
+
+@pytest.mark.parametrize("closes", [[100.0, 90.0], [90.0, 100.0]])
+def test_price_line_is_straight_ink_whatever_the_direction(closes):
+    df = pd.DataFrame({"date": ["2026-05-14", "2026-05-15"], "close": closes, "volume": [10, 20]})
+    fig = charts.create_stock_chart_figure(df, "AAPL", period="5D")
+    assert [trace.type for trace in fig.data] == ["scatter", "bar"]
+    assert fig.data[0].line.color == theme.INK
+    assert fig.data[0].line.shape in (None, "linear")
+    assert fig.data[0].fill is None
+    assert fig.data[1].marker.color == theme.VOLUME
