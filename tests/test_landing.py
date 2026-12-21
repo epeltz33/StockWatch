@@ -1,10 +1,15 @@
 """The landing page's chart data: sample prices, periods and trades."""
 
+import re
 from datetime import date, timedelta
+from pathlib import Path
+from unittest.mock import patch
 
 import pandas as pd
 import pytest
 
+from app.blueprints import main
+from app.links import REPO_URL
 from app.services import sample_data
 from app.services.landing_preview import (
     build_landing_chart,
@@ -14,6 +19,7 @@ from app.services.landing_preview import (
 from app.services.portfolio_services import summarize_transactions
 from frontend.charts import filter_data_for_period, period_price_change
 
+ROOT = Path(__file__).resolve().parent.parent
 AAPL_TRADES = [t for t in sample_data.TRANSACTIONS if t.stock.symbol == "AAPL"]
 
 
@@ -109,3 +115,35 @@ def test_watchlist_preview_shows_direction_without_color():
         ("MSFT", "▲ 1.81%"),
         ("NVDA", "▼ 3.33%"),
     ]
+
+
+# --- the page -----------------------------------------------------------------------
+
+
+def test_note_links_point_at_real_files(client):
+    html = client.get("/").get_data(as_text=True)
+    paths = re.findall(rf'href="{re.escape(REPO_URL)}/blob/main/([^"]+)"', html)
+    assert paths == [
+        "app/services/portfolio_services.py",
+        "app/services/stock_services.py",
+        "tests/test_demo.py",
+    ]
+    assert all((ROOT / path).is_file() for path in paths)
+
+
+def test_landing_shows_the_year_without_javascript(client):
+    html = client.get("/").get_data(as_text=True)
+    assert "--from: 78.89%" in html
+    assert "▲ +$34.87 (17.74%)" in html
+    assert "It uses sample prices, not market data." in html
+
+
+def test_landing_survives_missing_history(client):
+    main._landing_data.cache_clear()
+    try:
+        with patch("app.blueprints.main.history", return_value=[]):
+            response = client.get("/")
+    finally:
+        main._landing_data.cache_clear()
+    assert response.status_code == 200
+    assert 'href="/demo/" class="btn btn-primary' in response.get_data(as_text=True)

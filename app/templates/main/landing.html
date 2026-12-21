@@ -2,120 +2,109 @@
 
 {% block title %}StockWatch — stock charts, watchlists, and portfolio tracking{% endblock %}
 
+{% macro note(text, path, extra="") %}
+<p class="note {{ extra }}">{{ text }} <a href="{{ source_url(path) }}">{{ path.split("/")[-1] }}</a></p>
+{% endmacro %}
+
 {% block content %}
-<div class="landing-container">
-  <header class="landing-header">
-    <a class="landing-brand" href="/">
-      <svg class="landing-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-        <rect x="0.75" y="0.75" width="18.5" height="18.5" rx="4.5"/>
-        <polyline points="4.5,13.5 8,10 10.5,12 15.5,6.5"/>
-      </svg>
-      StockWatch
-    </a>
-    <nav class="landing-nav" aria-label="Account">
+<header class="site-header">
+  <a class="brand" href="/"><img src="{{ url_for('static', filename='img/mark.svg') }}" alt="" width="28" height="20">StockWatch</a>
+  <nav aria-label="Site">
+    <a href="{{ repo_url }}">Source code</a>
+    {% if not user.is_authenticated %}<a href="{{ url_for('auth.login') }}">Log in</a>{% endif %}
+  </nav>
+</header>
+
+<section class="hero{{ '' if chart else ' hero--plain' }}" aria-labelledby="landing-title"{% if chart and chart.trades %} style="--trade-label-y: {{ chart.trade_label_y }}%"{% endif %}>
+  <div class="intro">
+    <h1 id="landing-title">Track the stocks you follow and the positions you hold.</h1>
+    <p class="lede">Price charts, watchlists and a trade ledger in one dashboard.</p>
+    <div class="cta-buttons">
       {% if user.is_authenticated %}
-      <a href="/dash/" class="btn btn-secondary btn-nav">Open dashboard</a>
+      <a href="/dash/" class="btn btn-primary">Open dashboard</a>
+      <a href="/demo/" class="btn btn-secondary">View demo</a>
       {% else %}
-      <a href="{{ url_for('auth.login') }}" class="landing-nav-link">Log in</a>
-      <a href="{{ url_for('auth.register') }}" class="btn btn-secondary btn-nav">Sign up</a>
+      <a href="/demo/" class="btn btn-primary">Try the demo</a>
+      <a href="{{ url_for('auth.register') }}" class="btn btn-secondary">Create an account</a>
       {% endif %}
-    </nav>
-  </header>
-
-  <div class="landing-hero">
-    <section class="landing-intro" aria-labelledby="landing-title">
-      <h1 id="landing-title">Track the stocks you follow and the positions you hold.</h1>
-      <p class="landing-lede">StockWatch brings price charts, watchlists, and an average-cost trade ledger into one dashboard, so you can see how each holding is performing.</p>
-      <div class="cta-buttons">
-        {% if user.is_authenticated %}
-        <a href="/dash/" class="btn btn-primary btn-lg-cta">Open dashboard</a>
-        <a href="/demo/" class="btn btn-secondary btn-lg-cta">View demo</a>
-        {% else %}
-        <a href="/demo/" class="btn btn-primary btn-lg-cta">Try the demo</a>
-        <a href="{{ url_for('auth.register') }}" class="btn btn-secondary btn-lg-cta">Create an account</a>
-        {% endif %}
-      </div>
-      {% if not user.is_authenticated %}
-      <p class="landing-note">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
-      {% endif %}
-      <p class="landing-note">The demo opens a populated dashboard with sample prices, not real market data.{% if not user.is_authenticated %} No sign-up required.{% endif %}</p>
-    </section>
-
-    <figure class="product-preview" aria-label="Preview of the StockWatch dashboard using sample data">
-      <div class="preview-header">
-        <div class="preview-symbol">
-          <strong>AAPL</strong>
-          <span>Apple Inc.</span>
-        </div>
-        <span class="landing-badge">Sample data</span>
-      </div>
-      {% if preview %}
-      <div class="preview-quote">
-        <span class="preview-price">{{ preview.price }}</span>
-        <span class="preview-change preview-change--{{ preview.direction }}">{{ preview.change }}</span>
-        <span class="preview-change-label">past year</span>
-      </div>
-      <p class="preview-date">Close · {{ preview.date }}</p>
-      <div class="preview-tabs" aria-hidden="true">
-        <span>1D</span><span>1M</span><span>6M</span><span class="is-active">1Y</span><span>MAX</span>
-      </div>
-      <svg class="preview-chart preview-chart--{{ preview.direction }}" viewBox="0 0 600 280" role="img" aria-labelledby="preview-chart-title preview-chart-description">
-        <title id="preview-chart-title">AAPL · One year of sample closing prices</title>
-        <desc id="preview-chart-description">Fixed synthetic demo prices from {{ preview.start_date }} to {{ preview.end_date }}. Closing value {{ preview.price }}, change {{ preview.change }}. These are not live market prices.</desc>
-        {% for tick in preview.ticks %}
-        <path class="preview-grid" d="M8 {{ tick.y }}H518"/>
-        <text class="preview-axis-label" x="540" y="{{ tick.y }}" dominant-baseline="middle">{{ tick.label }}</text>
-        {% endfor %}
-        <path class="preview-line" d="{{ preview.path }}"/>
-        <circle class="preview-endpoint" cx="518" cy="{{ preview.last_y }}" r="3.5"/>
-        {% for tick in preview.dates %}
-        <text class="preview-axis-label" x="{{ tick.x }}" y="270" text-anchor="middle">{{ tick.label }}</text>
-        {% endfor %}
-      </svg>
-      {% else %}
-      <p class="preview-date">Open the demo to view sample price history.</p>
-      {% endif %}
-      {% if watchlist %}
-      <table class="preview-watchlist">
-        <caption>Sample watchlist</caption>
-        <thead>
-          <tr><th scope="col">Symbol</th><th scope="col">Last</th><th scope="col">Day</th></tr>
-        </thead>
-        <tbody>
-          {% for row in watchlist %}
-          <tr>
-            <th scope="row"><strong>{{ row.symbol }}</strong><span>{{ row.name }}</span></th>
-            <td>{{ row.price }}</td>
-            <td class="preview-change--{{ row.direction }}">{{ row.change }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      {% endif %}
-    </figure>
+    </div>
+    <p class="small-print">{% if not user.is_authenticated %}The demo needs no sign-up. It uses sample prices, not market data.<br>Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a>{% else %}The demo uses sample prices, not market data.{% endif %}</p>
   </div>
 
-  <section class="landing-features" aria-labelledby="features-title">
-    <h2 id="features-title">What's included</h2>
-    <div class="feature-grid">
-      <div class="feature">
-        <h3>Price charts</h3>
-        <p>Intraday and daily history from 1D to MAX, with volume.</p>
-      </div>
-      <div class="feature">
-        <h3>Watchlists</h3>
-        <p>Keep the tickers you follow in one list, with the latest close and day change for each.</p>
-      </div>
-      <div class="feature">
-        <h3>Portfolio tracking</h3>
-        <p>Record buys and sells to see average cost, market value, and realized and unrealized P/L.</p>
-      </div>
+  {% if chart %}
+  {% set shown = (chart.periods | selectattr("active") | first) %}
+  <div class="quote">
+    <p class="quote-symbol"><strong>AAPL</strong> Apple Inc.</p>
+    <p class="price">{{ chart.price }}</p>
+    <p class="change {{ shown.direction }}" id="period-change" aria-live="polite">{{ shown.change }}</p>
+    <p class="quote-date">Sample close, {{ chart.date }}</p>
+    <div class="periods" role="group" aria-label="Highlight a period">
+      {% for p in chart.periods %}
+      <button type="button" data-from="{{ p.x }}" data-change="{{ p.change }}" data-direction="{{ p.direction }}" aria-pressed="{{ 'true' if p.active else 'false' }}"{% if p.disabled %} disabled title="{{ p.title }}"{% endif %}>{{ p.label }}</button>
+      {% endfor %}
     </div>
+  </div>
+
+  <div class="plot">
+    {% for tick in chart.price_ticks %}
+    <span class="grid-y" style="top: {{ tick.pos }}%" aria-hidden="true"><span>{{ tick.label }}</span></span>
+    {% endfor %}
+    {% for year in chart.years %}
+    <span class="grid-x" style="left: {{ year.pos }}%" aria-hidden="true"><span>{{ year.label }}</span></span>
+    {% endfor %}
+    <svg class="highlight" id="highlight" style="--from: {{ shown.x }}%" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="{{ chart.path }}"/></svg>
+    <svg class="line" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="AAPL sample closing prices from {{ chart.start_date }} to {{ chart.end_date }}"><path d="{{ chart.path }}"/></svg>
+    <span class="line-end" style="top: {{ chart.last_y }}%" aria-hidden="true"></span>
+    {% for trade in chart.trades %}
+    <span class="trade trade--{{ trade.side }}" style="left: {{ trade.x }}%; top: {{ trade.y }}%; height: {{ (chart.trade_label_y - trade.y) | round(2) }}%"><span><strong>{{ trade.action }}</strong> at {{ trade.price }}</span></span>
+    {% endfor %}
+  </div>
+  {{ note("Average cost and profit are replayed from the marked trades every time, never stored.", "app/services/portfolio_services.py", "note--trades") }}
+  {% endif %}
+</section>
+
+<div class="tables">
+  <section aria-labelledby="watchlist-title">
+    <h2 id="watchlist-title">Watchlist</h2>
+    <table>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Close</th><th scope="col">Day</th></tr></thead>
+      <tbody>
+        {% for row in watchlist %}
+        <tr{% if row.symbol == "AAPL" %} class="is-selected"{% endif %}>
+          <th scope="row"><strong>{{ row.symbol }}</strong> <span>{{ row.name }}</span></th>
+          <td>{{ row.price }}</td>
+          <td class="{{ row.direction }}">{{ row.change }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {{ note("Listed stocks are priced from two whole-market API calls, however many you follow.", "app/services/stock_services.py") }}
   </section>
 
-  <footer class="landing-footer">
-    <span>© StockWatch</span>
-    <span>Market data from <a href="https://massive.com/" rel="noopener">Massive.com</a> (formerly Polygon.io). Demo prices are synthetic. Not financial advice.</span>
-  </footer>
+  <section aria-labelledby="portfolio-title">
+    <h2 id="portfolio-title">Portfolio</h2>
+    <table>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Shares</th><th scope="col" class="wide-only">Average cost</th><th scope="col">Value</th><th scope="col">Unrealized</th></tr></thead>
+      <tbody>
+        {% for row in positions %}
+        <tr>
+          <th scope="row"><strong>{{ row.symbol }}</strong></th>
+          <td>{{ row.quantity }}</td>
+          <td class="wide-only">{{ row.avg_cost }}</td>
+          <td>{{ row.value }}</td>
+          <td class="{{ row.direction }}">{{ row.unrealized }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {{ note("The demo is read-only. Tests confirm it never calls the market API, writes to the database or shows anyone's account.", "tests/test_demo.py") }}
+  </section>
 </div>
+
+<footer class="site-footer">
+  <span>© StockWatch</span>
+  <span>Market data from <a href="https://massive.com/" rel="noopener">Massive.com</a>, formerly Polygon.io. Demo prices are synthetic. Not financial advice.</span>
+</footer>
 {% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/landing.js') }}"></script>{% endblock %}

@@ -1,16 +1,36 @@
 import os
+from functools import lru_cache
 
 import requests
 from flask import Blueprint, Response, abort, redirect, render_template
 from flask_login import current_user, login_required
 
 from app.extensions import cache
-from app.services.landing_preview import build_price_preview, build_watchlist_preview
-from app.services.sample_data import COMPANIES, QUOTES, history
+from app.links import REPO_URL, source_url
+from app.services.landing_preview import (
+    build_landing_chart,
+    build_positions_preview,
+    build_watchlist_preview,
+)
+from app.services.portfolio_services import summarize_transactions
+from app.services.sample_data import COMPANIES, QUOTES, TRANSACTIONS, history, quotes
 from app.services.stock_services import get_company_details
 from app.utils.cache_manager import StockCache
 
 bp = Blueprint("main", __name__)
+
+
+@lru_cache(maxsize=1)
+def _landing_data():
+    """The sample never changes, so its view models are built once."""
+    summary = summarize_transactions(TRANSACTIONS, quote_fn=quotes)
+    return {
+        "chart": build_landing_chart(
+            history("AAPL"), [t for t in TRANSACTIONS if t.stock.symbol == "AAPL"]
+        ),
+        "watchlist": build_watchlist_preview(COMPANIES, QUOTES),
+        "positions": build_positions_preview(summary["positions"]),
+    }
 
 
 @bp.route("/")
@@ -18,8 +38,9 @@ def landing():
     return render_template(
         "main/landing.html",
         user=current_user,
-        preview=build_price_preview(history("AAPL")),
-        watchlist=build_watchlist_preview(COMPANIES, QUOTES),
+        source_url=source_url,
+        repo_url=REPO_URL,
+        **_landing_data(),
     )
 
 
