@@ -122,7 +122,6 @@ def create_watchlist_content(watchlist, quotes, active_symbol=None, editable=Tru
         html.Ul(rows, className="watchlist-rows")
         if rows
         else empty_state(
-            "\U0001f4ca",
             "No stocks added yet",
             "Search for a ticker, then use ＋ Watchlist to add it here.",
         )
@@ -135,9 +134,8 @@ def create_watchlist_content(watchlist, quotes, active_symbol=None, editable=Tru
 
 def watchlist_empty_state(editable):
     if not editable:
-        return empty_state("★", "No watchlist to show")
+        return empty_state("No watchlist to show")
     return empty_state(
-        "\U0001f4cb",
         "No watchlists yet",
         "Create one to keep an eye on the tickers you follow.",
         action=html.Button(
@@ -186,7 +184,6 @@ def failed_refresh_status(last_ok_fetched=None, first_load=False):
             message += " Showing the last prices loaded."
     return html.Div(
         [
-            html.Span("⚠", className="status-icon", **{"aria-hidden": "true"}),
             html.Span(message),
             html.Button(
                 "Retry", id=RETRY_PRICES_ID, n_clicks=0, type="button", className="link-btn"
@@ -212,7 +209,7 @@ def render_watchlist_section(source, watchlist_id, active_symbol):
     if watchlist is None:
         if source.watchlists():
             return (
-                empty_state("★", "No watchlist selected", "Pick one from the list above."),
+                empty_state("No watchlist selected", "Pick one from the list above."),
                 None,
                 None,
             )

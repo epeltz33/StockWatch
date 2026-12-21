@@ -8,8 +8,10 @@ for refreshes), the delete-confirmation dialog, and the HTML page template.
 import dash_bootstrap_components as dbc
 from dash import dcc, html
 
+from app.links import REPO_URL
+
 SECTIONS = (("market", "Market"), ("portfolio", "Portfolio"))
-SAMPLE_BADGE_TEXT = "Sample data · Not live prices"
+SAMPLE_BADGE_TEXT = "Sample data, not live prices"
 
 # dcc.Loading keeps the previous content on screen (instead of hiding it)
 # while a callback runs, with the small pill below as the only indicator.
@@ -26,7 +28,7 @@ INDEX_STRING = """<!DOCTYPE html>
     <head>
         {%metas%}
         <title>{%title%}</title>
-        {%favicon%}
+        <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
         {%css%}
     </head>
     <body>
@@ -132,10 +134,11 @@ def build_header(source, account_label=None):
     """Brand, section navigation, and account controls.
 
     The demo shows the sample-data badge in the header on every section, and
-    offers log in / create account in place of the signed-in user's controls.
+    links to the source code, log in and create account in place of the
+    signed-in user's controls.
     """
     brand = html.A(
-        [html.Span("▲", className="tick", **{"aria-hidden": "true"}), "StockWatch"],
+        [html.Img(src="/static/img/mark.svg", alt=""), html.Span("StockWatch")],
         href="/",
         className="sw-brand",
         title="StockWatch home",
@@ -149,6 +152,7 @@ def build_header(source, account_label=None):
     if source.is_sample:
         account = html.Div(
             [
+                html.A("Source code", href=REPO_URL, className="sw-link-btn sw-source"),
                 html.A("Log in", href="/auth/login", className="sw-link-btn"),
                 html.A(
                     "Create account",
@@ -159,7 +163,7 @@ def build_header(source, account_label=None):
             className="sw-account",
         )
         badge = html.Span(SAMPLE_BADGE_TEXT, className="sample-badge", id="sample-badge")
-        children = [brand, badge, nav, account]
+        children = [brand, nav, badge, account]
     else:
         account = html.Div(
             [
@@ -203,12 +207,9 @@ def toast_container():
     return html.Div(id="toast-container", className="toast-stack", **{"aria-live": "polite"})
 
 
-def empty_state(icon, message, sub=None, action=None):
+def empty_state(message, sub=None, action=None):
     """Muted placeholder shown before a container has been populated by a callback."""
-    children = [
-        html.Div(icon, className="empty-state-icon", **{"aria-hidden": "true"}),
-        html.Div(message, className="empty-state-title"),
-    ]
+    children = [html.Div(message, className="empty-state-title")]
     if sub:
         children.append(html.Div(sub, className="empty-state-sub"))
     if action is not None:

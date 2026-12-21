@@ -1,0 +1,17 @@
+{# One labelled input, with its validation messages tied to it #}
+{% macro field(input, placeholder) %}
+{% set error_id = input.name ~ "-error" %}
+<div class="form-group">
+  {{ input.label(for=input.name) }}
+  {% if input.errors %}
+  {{ input(class="form-control", id=input.name, placeholder=placeholder, **{"aria-invalid": "true", "aria-describedby": error_id}) }}
+  <div class="field-error" id="{{ error_id }}">{{ input.errors | join(" ") }}</div>
+  {% else %}
+  {{ input(class="form-control", id=input.name, placeholder=placeholder) }}
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro brand() %}
+<a href="{{ url_for('main.landing') }}" class="brand"><img src="{{ url_for('static', filename='img/mark.svg') }}" alt="" width="28" height="20">StockWatch</a>
+{% endmacro %}

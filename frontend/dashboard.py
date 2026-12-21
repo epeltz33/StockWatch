@@ -28,6 +28,7 @@ from dash import (
 from dash.exceptions import PreventUpdate
 from flask import jsonify, request
 
+from frontend import theme
 from frontend.actions import (
     add_symbol_to_watchlist,
     confirmation_prompt,
@@ -113,9 +114,9 @@ def _search_section(source):
     sample_symbols = source.search_symbols
     input_kwargs = {"list": "sample-symbols"} if sample_symbols else {}
     placeholder = (
-        "Search the sample — " + ", ".join(sample_symbols)
+        f"{', '.join(sample_symbols[:-1])} or {sample_symbols[-1]}"
         if sample_symbols
-        else "Search ticker — e.g. AAPL"
+        else "Ticker, such as AAPL"
     )
     children = [
         html.Label("Search by ticker symbol", htmlFor="stock-input", className="visually-hidden"),
@@ -225,9 +226,8 @@ def _chart_card(source):
                     skeleton_block("100%", "chart-skeleton"),
                     html.Div(
                         empty_state(
-                            "\U0001f4c8",
                             "Search a ticker to begin",
-                            "Type a symbol like AAPL above and press Enter.",
+                            "Search for a symbol like AAPL to see its chart.",
                         ),
                         className="chart-empty",
                     ),
@@ -286,7 +286,7 @@ def _watchlist_card(source):
                 clearable=False,
                 searchable=False,
                 placeholder="Select a watchlist",
-                className="dark-dropdown",
+                className="sw-dropdown",
             ),
             className="watchlist-picker",
             role="group",
@@ -317,7 +317,7 @@ def _watchlist_card(source):
 def _details_card():
     return html.Section(
         [
-            html.H2("Details", id="details-title", className="panel-title"),
+            html.H2("Details", id="details-title", className="visually-hidden"),
             loading(
                 html.Div(
                     [
@@ -355,9 +355,13 @@ def build_layout(source):
     title = "StockWatch demo with sample data" if source.is_sample else "StockWatch dashboard"
     market = html.Section(
         [
-            _search_section(source),
             html.Div(
-                [_chart_card(source), _watchlist_card(source), _details_card()],
+                [
+                    _search_section(source),
+                    _chart_card(source),
+                    _watchlist_card(source),
+                    _details_card(),
+                ],
                 className="market-grid",
             ),
         ],
@@ -843,7 +847,9 @@ def _register_edit_callbacks(dash_app, source):
 
 _EXTERNAL_STYLESHEETS = [
     dbc.themes.BOOTSTRAP,
-    "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap",
+    # Served by Flask, shared with the landing and auth pages
+    "/static/css/tokens.css",
+    theme.FONT_URL,
 ]
 
 
@@ -864,7 +870,7 @@ def create_dash_app(flask_app, source=None, url_base_pathname="/dash/", title="S
         index_string=INDEX_STRING,
         meta_tags=[
             {"name": "viewport", "content": "width=device-width, initial-scale=1"},
-            {"name": "theme-color", "content": "#0B0F17"},
+            {"name": "theme-color", "content": theme.SHEET},
         ],
     )
     dash_app.layout = lambda: build_layout(source)

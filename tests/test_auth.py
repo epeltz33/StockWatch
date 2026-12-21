@@ -1,3 +1,5 @@
+import pytest
+
 from app.models import User
 
 
@@ -141,3 +143,28 @@ def test_login_rate_limit_returns_429(app_with_rate_limit):
         client.post("/auth/login", data={"email": "x@example.com", "password": "bad"})
     response = client.post("/auth/login", data={"email": "x@example.com", "password": "bad"})
     assert response.status_code == 429
+
+
+def test_failed_login_shows_one_error(client):
+    html = client.post(
+        "/auth/login",
+        data={"email": "nobody@example.com", "password": "wrong-password"},
+        follow_redirects=True,
+    ).get_data(as_text=True)
+    assert html.count("Invalid email or password") == 1
+    assert "alert-danger" in html
+
+
+@pytest.mark.parametrize("page", ["/auth/login", "/auth/register"])
+def test_auth_pages_use_the_shared_brand_and_no_inline_styles(client, page):
+    html = client.get(page).get_data(as_text=True)
+    assert "/static/img/mark.svg" in html
+    assert "style=" not in html
+
+
+def test_field_errors_are_tied_to_their_input(client):
+    html = client.post("/auth/register", data={"username": "", "email": "nope"}).get_data(
+        as_text=True
+    )
+    assert 'id="email-error"' in html
+    assert 'aria-describedby="email-error"' in html

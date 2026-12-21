@@ -9,9 +9,9 @@ app.services.portfolio_services.
 
 import logging
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 
 import dash_bootstrap_components as dbc
-import plotly.graph_objs as go
 from dash import Input, Output, State, callback_context, dcc, html, no_update
 from dash.exceptions import PreventUpdate
 
@@ -22,13 +22,6 @@ from frontend.shell import empty_state, list_skeleton, loading, stat_skeleton, t
 
 logger = logging.getLogger(__name__)
 
-# Mirrors the figure palette in dashboard.py / custom.css tokens
-GAIN = "#2FBF71"
-LOSS = "#FF6B66"
-TEXT = "#F2EFE5"
-TEXT_MUTED = "#A1A693"
-SURFACE = "#1B1D18"
-PIE_PALETTE = ["#E4A47C", "#A1B293", "#D6C9A3", "#AC9182", "#7F9990", "#C7AA87", "#E3DED0"]
 UNAVAILABLE = "Unavailable"
 
 
@@ -49,6 +42,12 @@ def format_quantity(value):
     if "." in text:
         text = text.rstrip("0").rstrip(".")
     return text
+
+
+def format_weight(weight):
+    """A share of the portfolio: 0.4157 -> '41.6%'. Tiny holdings aren't zero."""
+    percent = (weight * 100).quantize(Decimal("0.1"), ROUND_HALF_UP)
+    return f"{percent}%" if percent else "<0.1%"
 
 
 def _pl_class(value, base="stat-value"):
@@ -309,7 +308,6 @@ def build_summary_cards(summary, is_sample=False):
 def build_positions_table(positions, editable=True):
     if not positions:
         return empty_state(
-            "\U0001f4bc",
             "No open positions",
             "Record your first trade to start tracking P/L." if editable else None,
         )
@@ -374,36 +372,30 @@ def build_positions_table(positions, editable=True):
 
 
 def build_allocation_chart(summary):
+    """Each priced holding's share of market value, largest first."""
     allocations = summary["allocations"]
     if not allocations:
         return empty_state(
-            "\U0001f4ca",
             "Nothing to chart yet",
             "Allocation needs at least one priced holding."
             if summary.get("holding_count")
             else None,
         )
 
-    figure = go.Figure(
-        go.Pie(
-            labels=[a["symbol"] for a in allocations],
-            values=[float(a["value"]) for a in allocations],
-            hole=0.55,
-            marker={"colors": PIE_PALETTE, "line": {"color": SURFACE, "width": 2}},
-            textinfo="label+percent",
-            textfont={"color": "#121310", "size": 12},
-            hovertemplate="%{label}: $%{value:,.2f} (%{percent})<extra></extra>",
-            sort=False,
+    rows = [
+        html.Li(
+            [
+                html.Span(a["symbol"], className="allocation-symbol"),
+                html.Span(
+                    html.Span(style={"width": f"{float(a['weight']) * 100:.2f}%"}),
+                    className="allocation-track",
+                    **{"aria-hidden": "true"},
+                ),
+                html.Span(format_weight(a["weight"]), className="allocation-weight"),
+            ]
         )
-    )
-    figure.update_layout(
-        showlegend=False,
-        margin={"l": 10, "r": 10, "t": 10, "b": 10},
-        autosize=True,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font={"color": TEXT_MUTED},
-    )
+        for a in sorted(allocations, key=lambda a: a["weight"], reverse=True)
+    ]
     note = None
     if summary.get("is_partial"):
         note = html.P(
@@ -412,12 +404,7 @@ def build_allocation_chart(summary):
         )
     return html.Div(
         [
-            dcc.Graph(
-                figure=figure,
-                config={"displayModeBar": False, "responsive": True},
-                responsive=True,
-                className="allocation-graph",
-            ),
+            html.Ul(rows, className="allocation-bars"),
             note,
         ]
     )
@@ -432,15 +419,14 @@ def transaction_label(txn):
 
 def build_transactions_list(transactions, editable=True):
     if not transactions:
-        return empty_state("\U0001f9fe", "No transactions recorded")
+        return empty_state("No transactions recorded")
 
     rows = []
     for txn in transactions:
-        side_class = "txn-side txn-side--buy" if txn.side == "BUY" else "txn-side txn-side--sell"
         row = [
             html.Div(
                 [
-                    html.Span(txn.side, className=side_class),
+                    html.Span("Bought" if txn.side == "BUY" else "Sold", className="txn-side"),
                     html.Span(txn.stock.symbol, className="watchlist-ticker"),
                     html.Span(
                         f"{format_quantity(txn.quantity)} @ {_money(txn.price)}",
@@ -475,7 +461,7 @@ def render_portfolio_section(source):
     editable = not source.read_only
     summary = source.portfolio_summary()
     if summary is None:
-        locked = empty_state("\U0001f512", "Log in to view your portfolio.")
+        locked = empty_state("Log in to view your portfolio.")
         return locked, None, None, None
     transactions = source.transactions(limit=25)
     return (

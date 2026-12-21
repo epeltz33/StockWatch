@@ -16,7 +16,7 @@
 | **Demo (no sign-up)** | **[stockwatch-cqzs.onrender.com/demo/](https://stockwatch-cqzs.onrender.com/demo/)** |
 | **App** | [stockwatch-cqzs.onrender.com](https://stockwatch-cqzs.onrender.com) — create an account, or use `demo@stockwatch.dev` / `Demo123!` |
 
-The demo opens a populated dashboard straight away: three stocks with price history, a watchlist, and a portfolio, all from fixed sample data labelled **Sample data · Not live prices**. It is read-only and never calls the market-data API.
+The demo opens a populated dashboard straight away: three stocks with price history, a watchlist, and a portfolio, all from fixed sample data labelled **Sample data, not live prices**. It is read-only and never calls the market-data API.
 
 > ⏱️ Hosted on Render's free tier — the first visit after idle may take ~30s to cold-start, then responds normally.
 
@@ -34,7 +34,7 @@ The demo opens a populated dashboard straight away: three stocks with price hist
 
 | Landing page | Watchlist management | Phone (390px) |
 |---|---|---|
-| ![Landing page with Explore demo](docs/screenshots/landing.png) | ![Creating a watchlist](docs/screenshots/watchlist-management.png) | ![Demo on a phone](docs/screenshots/demo-mobile.png) |
+| ![Landing page with an annotated price chart and a Try the demo button](docs/screenshots/landing.png) | ![Creating a watchlist](docs/screenshots/watchlist-management.png) | ![Demo on a phone](docs/screenshots/demo-mobile.png) |
 
 ---
 
@@ -44,7 +44,7 @@ The demo opens a populated dashboard straight away: three stocks with price hist
 - **Honest numbers** — prices are labelled with the trading session they close (computed in New York time) and when they were retrieved; nothing claims to be live. Missing data reads as unavailable, never as a $0.00 price or a 0.00% day change. Header, details, watchlist, and portfolio use the same quote.
 - **Real API integration under cost constraints** — one whole-market call per trading session prices every watchlist, chart, and portfolio symbol; responses are cached, a reload costs zero API calls, and a failed refresh keeps the last good prices with a retry.
 - **Production-grade data practices** — Alembic migrations, SQLite locally and PostgreSQL in production, `Decimal` money math with an average-cost trade ledger.
-- **Tested like it's used** — 240+ tests, including ones that post real Dash callback requests to prove the demo can't reach the provider, the database, or anyone's account.
+- **Tested like it's used** — 270+ tests, including ones that post real Dash callback requests to prove the demo can't reach the provider, the database, or anyone's account.
 
 ---
 
