@@ -95,7 +95,7 @@ def run(base, email=None, password=None):
     landing = s.get("/").text
     ctas = landing[landing.find("cta-buttons") :]
     s.check(
-        "landing leads with Explore demo",
+        "landing leads with the demo",
         0 <= ctas.find('href="/demo/"') < ctas.find("/auth/login"),
     )
 
