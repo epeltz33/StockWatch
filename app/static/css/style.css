@@ -159,7 +159,8 @@ a:hover {
    part of the box the line never reaches (see landing_preview.py). */
 .hero {
   position: relative;
-  height: max(700px, calc(100vh - 80px));
+  /* Below 780px the line rises into the text above it */
+  height: max(780px, calc(100vh - 80px));
   max-height: 860px;
   overflow: hidden;
 }

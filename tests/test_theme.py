@@ -44,3 +44,10 @@ def test_every_page_loads_the_token_file_without_login(client):
     for page in ("/", "/auth/login", "/demo/"):
         assert "/static/css/tokens.css" in client.get(page).get_data(as_text=True)
     assert client.get("/static/css/tokens.css").status_code == 200
+
+
+def test_empty_chart_does_not_say_where_search_is():
+    # Search sits beside the chart on wide screens and above it on phones
+    source = (ROOT / "frontend" / "dashboard.py").read_text()
+    assert "Search for a symbol like AAPL to see its chart." in source
+    assert "AAPL above" not in source

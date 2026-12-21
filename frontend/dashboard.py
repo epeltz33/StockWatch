@@ -227,7 +227,7 @@ def _chart_card(source):
                     html.Div(
                         empty_state(
                             "Search a ticker to begin",
-                            "Type a symbol like AAPL above and press Enter.",
+                            "Search for a symbol like AAPL to see its chart.",
                         ),
                         className="chart-empty",
                     ),
