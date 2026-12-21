@@ -1,63 +1,24 @@
 {% extends "base.html" %}
+{% from "auth/_field.html" import brand, field %}
 
 {% block title %}Create account - StockWatch{% endblock %}
 
 {% block content %}
 <div class="auth-container">
-  <a href="{{ url_for('main.landing') }}" class="auth-brand"><span class="tick">▲</span> StockWatch</a>
+  {{ brand() }}
   <div class="auth-card">
-    <h2>Create account</h2>
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-    <div style="margin-bottom: 20px;">
-      {% for category, message in messages %}
-      <div class="alert alert-{{ 'danger' if category in ('danger', 'error', 'message') else category }}">{{ message }}</div>
-      {% endfor %}
-    </div>
-    {% endif %}
-    {% endwith %}
-
+    <h1>Create account</h1>
     <form method="POST" novalidate>
       {{ form.hidden_tag() }}
-      <div class="form-group">
-        {{ form.username.label(for="username") }}
-        {{ form.username(class="form-control", id="username", placeholder="Choose a username") }}
-        {% for error in form.username.errors %}
-        <div class="alert alert-danger" style="margin-top: 6px; padding: 6px 10px;">{{ error }}</div>
-        {% endfor %}
-      </div>
-
-      <div class="form-group">
-        {{ form.email.label(for="email") }}
-        {{ form.email(class="form-control", id="email", placeholder="you@example.com") }}
-        {% for error in form.email.errors %}
-        <div class="alert alert-danger" style="margin-top: 6px; padding: 6px 10px;">{{ error }}</div>
-        {% endfor %}
-      </div>
-
-      <div class="form-group">
-        {{ form.password.label(for="password") }}
-        {{ form.password(class="form-control", id="password", placeholder="At least 8 characters") }}
-        {% for error in form.password.errors %}
-        <div class="alert alert-danger" style="margin-top: 6px; padding: 6px 10px;">{{ error }}</div>
-        {% endfor %}
-      </div>
-
-      <div class="form-group">
-        {{ form.confirm_password.label(for="confirm_password") }}
-        {{ form.confirm_password(class="form-control", id="confirm_password", placeholder="Repeat your password") }}
-        {% for error in form.confirm_password.errors %}
-        <div class="alert alert-danger" style="margin-top: 6px; padding: 6px 10px;">{{ error }}</div>
-        {% endfor %}
-      </div>
-
-      <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Create account</button>
+      {{ field(form.username, "Choose a username") }}
+      {{ field(form.email, "you@example.com") }}
+      {{ field(form.password, "At least 8 characters") }}
+      {{ field(form.confirm_password, "Repeat your password") }}
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
     </form>
-
     <div class="auth-footer">
       <p>Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
-      <p class="auth-demo-link">Just looking? <a href="/demo/">Explore the demo</a> — no sign-up needed.</p>
+      <p>Just looking? <a href="/demo/">Try the demo</a>, no sign-up needed.</p>
     </div>
   </div>
 </div>
