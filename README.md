@@ -16,7 +16,7 @@
 | **Demo (no sign-up)** | **[stockwatch-cqzs.onrender.com/demo/](https://stockwatch-cqzs.onrender.com/demo/)** |
 | **App** | [stockwatch-cqzs.onrender.com](https://stockwatch-cqzs.onrender.com) — create an account, or use `demo@stockwatch.dev` / `Demo123!` |
 
-The demo opens a populated dashboard straight away: three stocks with price history, a watchlist, and a portfolio, all from fixed sample data labelled **Sample data · Not live prices**. It is read-only and never calls the market-data API.
+The demo opens a populated dashboard straight away: three stocks with price history, a watchlist, and a portfolio, all from fixed sample data labelled **Sample data, not live prices**. It is read-only and never calls the market-data API.
 
 > ⏱️ Hosted on Render's free tier — the first visit after idle may take ~30s to cold-start, then responds normally.
 

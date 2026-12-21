@@ -102,7 +102,7 @@ def run(base, email=None, password=None):
     # --- demo access ------------------------------------------------------
     s.check("demo page is public", s.get("/demo/").status_code == 200)
     layout = json.dumps(s.get("/demo/_dash-layout").json(), ensure_ascii=False)
-    s.check("demo labels sample data", "Sample data · Not live prices" in layout)
+    s.check("demo labels sample data", "Sample data, not live prices" in layout)
 
     loader = s.callback("/demo/", "stock-symbol-store.data", "restore-request.data")
     opened = props(s.call("/demo/", loader, {"restore-request.data": {}}, "restore-request.data"))

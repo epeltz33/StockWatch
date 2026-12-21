@@ -307,7 +307,7 @@ def load_stock_view(source, symbol, period=None):
 
 
 def search_error(message, retry=False):
-    children = [html.Span("⚠", className="status-icon", **{"aria-hidden": "true"}), message]
+    children = [message]
     if retry:
         children.append(
             html.Button(
@@ -361,9 +361,7 @@ def _empty_view(source):
         "stock-chart.figure": blank_figure(),
         "stock-quote-stats.children": [],
         "stock-profile-stats.children": [],
-        "stock-about.children": empty_state(
-            "\U0001f50d", "No stock selected", "Company details appear here."
-        ),
+        "stock-about.children": empty_state("No stock selected", "Company details appear here."),
         "chart-card.className": "sw-card chart-card chart-card--empty",
     }
     if not source.read_only:

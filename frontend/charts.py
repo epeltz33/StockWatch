@@ -323,6 +323,8 @@ def _base_layout():
         font=dict(color=theme.INK, family=theme.FONT),
         autosize=True,
         showlegend=False,
+        # Plotly derives a dark slab from the transparent background otherwise
+        modebar=dict(bgcolor=theme.SHEET, color=theme.INK_3, activecolor=theme.INK),
     )
 
 
@@ -435,6 +437,7 @@ def create_stock_chart_figure(df, symbol, period=None):
         tickfont=dict(size=11, color=theme.INK_3, family=theme.FONT),
         tickprefix="$",
         tickformat=",.0f",
+        ticklabelstandoff=6,
         side="right",
         row=1,
         col=1,

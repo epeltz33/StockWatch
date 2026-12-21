@@ -114,9 +114,9 @@ def _search_section(source):
     sample_symbols = source.search_symbols
     input_kwargs = {"list": "sample-symbols"} if sample_symbols else {}
     placeholder = (
-        "Search the sample — " + ", ".join(sample_symbols)
+        f"{', '.join(sample_symbols[:-1])} or {sample_symbols[-1]}"
         if sample_symbols
-        else "Search ticker — e.g. AAPL"
+        else "Ticker, such as AAPL"
     )
     children = [
         html.Label("Search by ticker symbol", htmlFor="stock-input", className="visually-hidden"),
@@ -226,7 +226,6 @@ def _chart_card(source):
                     skeleton_block("100%", "chart-skeleton"),
                     html.Div(
                         empty_state(
-                            "\U0001f4c8",
                             "Search a ticker to begin",
                             "Type a symbol like AAPL above and press Enter.",
                         ),
@@ -287,7 +286,7 @@ def _watchlist_card(source):
                 clearable=False,
                 searchable=False,
                 placeholder="Select a watchlist",
-                className="dark-dropdown",
+                className="sw-dropdown",
             ),
             className="watchlist-picker",
             role="group",
@@ -318,7 +317,7 @@ def _watchlist_card(source):
 def _details_card():
     return html.Section(
         [
-            html.H2("Details", id="details-title", className="panel-title"),
+            html.H2("Details", id="details-title", className="visually-hidden"),
             loading(
                 html.Div(
                     [
@@ -356,9 +355,13 @@ def build_layout(source):
     title = "StockWatch demo with sample data" if source.is_sample else "StockWatch dashboard"
     market = html.Section(
         [
-            _search_section(source),
             html.Div(
-                [_chart_card(source), _watchlist_card(source), _details_card()],
+                [
+                    _search_section(source),
+                    _chart_card(source),
+                    _watchlist_card(source),
+                    _details_card(),
+                ],
                 className="market-grid",
             ),
         ],

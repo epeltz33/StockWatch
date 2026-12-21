@@ -1,11 +1,14 @@
 /* ============================================================
    Dashboard styles for /dash/ and /demo/.
    Colors and fonts come from app/static/css/tokens.css.
+
+   Everything sits straight on the paper; rules and space separate
+   it. White marks the chart and things you type into. Yellow marks
+   what is selected or the main thing to click.
    ============================================================ */
 
 :root {
-    --header-height: 56px;
-    --gutter: 24px;
+    --gutter: clamp(16px, 3.5vw, 48px);
 }
 
 *, *::before, *::after {
@@ -16,20 +19,15 @@ body {
     background: var(--paper) !important;
     color: var(--ink) !important;
     font-family: var(--font) !important;
+    font-size: 16px;
     font-variant-numeric: tabular-nums;
-    font-size: 15px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
     min-height: 100vh;
     margin: 0;
     padding: 0;
 }
 
-a {
-    color: var(--ink);
-}
-
+a,
 a:hover {
     color: var(--ink);
 }
@@ -53,16 +51,14 @@ a:hover {
     z-index: 2000;
     padding: 10px 16px;
     background: var(--mark);
-    color: var(--ink);
-    font-weight: 600;
+    border: 1.5px solid var(--ink);
     border-radius: var(--radius);
+    font-weight: 600;
     text-decoration: none;
-    transition: top 120ms ease;
 }
 
 .skip-link:focus {
     top: 12px;
-    color: var(--ink);
 }
 
 /* Visible keyboard focus everywhere; the mouse never draws it */
@@ -90,110 +86,83 @@ a:hover {
     z-index: 1030;
     display: flex;
     align-items: center;
-    gap: 12px 18px;
     flex-wrap: wrap;
-    min-height: var(--header-height);
+    gap: 8px 24px;
+    min-height: 60px;
     padding: 8px var(--gutter);
     background: var(--sheet);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--grid);
 }
 
 .sw-brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-family: var(--font);
-    font-size: 0.92rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink) !important;
-    text-decoration: none !important;
+    gap: 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-stretch: 88%;
+    text-decoration: none;
     white-space: nowrap;
-    padding: 4px 2px;
 }
 
-.sw-brand .tick {
-    color: var(--gain);
-    font-size: 0.8em;
+.sw-brand img {
+    width: 28px;
+    height: 20px;
 }
 
 .sample-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font);
-    font-size: 0.7rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    padding: 4px 11px;
+    background: var(--sheet);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 3px 10px;
     white-space: nowrap;
-}
-
-.sample-badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--ink);
-    flex: none;
 }
 
 .sw-nav {
     display: flex;
     gap: 4px;
-    padding: 3px;
-    background: var(--sheet);
-    border: 1px solid var(--grid);
-    border-radius: var(--radius);
+}
+
+.sw-nav-btn,
+.period-btn {
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
 }
 
 .sw-nav-btn {
-    font-family: var(--font);
-    font-size: 0.76rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: var(--radius);
-    padding: 7px 16px;
-    cursor: pointer;
-    transition: color 120ms ease, background-color 120ms ease;
+    padding: 8px 14px 6px;
 }
 
-.sw-nav-btn:hover {
-    color: var(--ink);
-    background: var(--paper);
+.sw-nav-btn:hover,
+.period-btn:hover:not(:disabled) {
+    border-bottom-color: var(--ink-3);
 }
 
-.sw-nav-btn--active {
-    color: var(--ink);
-    background: var(--paper);
-    border-color: var(--ink-3);
-    box-shadow: inset 0 -2px 0 var(--ink);
-    font-weight: 600;
+.sw-nav-btn--active,
+.sw-nav-btn--active:hover,
+.period-btn--active,
+.period-btn--active:hover:not(:disabled) {
+    background: var(--mark);
+    border-bottom-color: var(--ink);
 }
 
 .sw-account {
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 20px;
     min-width: 0;
 }
 
 .sw-user {
-    font-size: 0.86rem;
-    color: var(--ink-3);
+    color: var(--ink-2);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -201,28 +170,26 @@ a:hover {
 }
 
 .sw-link-btn {
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--ink-2) !important;
-    text-decoration: none !important;
-    padding: 6px 4px;
+    text-decoration: none;
+    padding: 6px 0;
     white-space: nowrap;
 }
 
 .sw-link-btn:hover {
-    color: var(--ink) !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .sw-main {
     width: 100%;
-    max-width: 1480px;
+    max-width: 1560px;
     margin: 0 auto;
-    padding: 20px var(--gutter) 48px;
+    padding: 28px var(--gutter) 56px;
     flex: 1;
 }
 
-.sw-main:focus {
-    outline: none;
+.sw-main:focus-visible {
+    outline: none !important;
 }
 
 .sw-panel[hidden] {
@@ -230,21 +197,18 @@ a:hover {
 }
 
 /* ============================================================
-   Cards & wells
+   Sections
    ============================================================ */
-/* Sections sit straight on the page; rules and space separate them */
 .sw-card {
     min-width: 0;
 }
 
 .panel-title {
-    font-family: var(--font);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin: 0 0 12px 0;
+    font-size: 1.375rem;
+    font-weight: 650;
+    font-stretch: 88%;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
 }
 
 .card-head {
@@ -259,6 +223,10 @@ a:hover {
     margin: 0;
 }
 
+.watchlist-panel-header .btn {
+    flex: none;
+}
+
 .card-actions {
     display: flex;
     align-items: center;
@@ -266,19 +234,24 @@ a:hover {
 }
 
 /* ============================================================
-   Market layout: chart + details in the main column, watchlist
-   beside them; stacked (search, chart, watchlist, details) below
-   992px.
+   Market layout: chart and details in the main column, search and
+   watchlist beside them. One column below 992px, in source order:
+   search, chart, watchlist, details.
    ============================================================ */
 .market-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto auto 1fr;
     grid-template-areas:
+        "chart search"
         "chart watchlist"
         "details watchlist";
-    gap: 20px;
+    gap: 28px 40px;
     align-items: start;
+}
+
+.market-search {
+    grid-area: search;
 }
 
 .chart-card {
@@ -297,16 +270,12 @@ a:hover {
    Search
    ============================================================ */
 .market-search {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-    margin-bottom: 18px;
+    display: grid;
+    gap: 12px;
+    min-width: 0;
 }
 
 .search-group {
-    max-width: 440px;
-    width: 100%;
     flex-wrap: nowrap !important;
 }
 
@@ -314,39 +283,30 @@ a:hover {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
 }
 
 .suggestions-label {
-    font-family: var(--font);
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-right: 4px;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    margin-right: 2px;
 }
 
 .suggestion-chip {
-    font-family: var(--font);
-    font-size: 0.8rem;
+    font: inherit;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.03em;
-    color: var(--ink-2);
+    color: var(--ink);
     background: transparent;
     border: 1px solid var(--ink-3);
-    border-radius: 999px;
-    padding: 5px 13px;
+    border-radius: var(--radius);
+    padding: 4px 10px;
     cursor: pointer;
-    transition: background-color 120ms ease, color 120ms ease;
 }
 
 .suggestion-chip:hover {
-    background: var(--paper);
-    color: var(--ink);
-}
-
-.search-status {
-    flex-basis: 100%;
+    background: var(--sheet);
+    border-color: var(--ink);
 }
 
 .search-status:empty {
@@ -361,11 +321,10 @@ a:hover {
     background-color: var(--sheet) !important;
     border: 1px solid var(--ink-3) !important;
     border-radius: var(--radius) !important;
-    padding: 9px 13px !important;
-    font-size: 0.95rem;
+    padding: 9px 12px !important;
+    font-size: 1rem;
     font-family: var(--font);
     color: var(--ink) !important;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .form-select {
@@ -379,51 +338,41 @@ a:hover {
 
 .form-control:hover,
 .form-select:hover {
-    border-color: var(--ink-3) !important;
+    border-color: var(--ink) !important;
 }
 
 .form-control:focus,
 .form-select:focus {
     border-color: var(--ink) !important;
-    box-shadow: 0 0 0 3px var(--ink) !important;
-    background-color: var(--sheet) !important;
-    outline: none !important;
+    box-shadow: none !important;
 }
 
 .form-control.is-invalid,
 .form-control.is-invalid:focus {
     border-color: var(--loss) !important;
+    box-shadow: inset 0 0 0 1px var(--loss) !important;
     background-image: none !important;
 }
 
 .form-label {
     display: block;
-    font-size: 0.8rem;
-    font-weight: 500;
+    font-size: 0.875rem;
     color: var(--ink-2);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
+/* Tickers are typed in capitals; the hint is a sentence */
 #stock-input {
-    font-family: var(--font);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
 }
 
 #stock-input::placeholder {
-    font-family: var(--font);
     text-transform: none;
-    letter-spacing: normal;
-}
-
-.input-group {
-    display: flex;
-    background: transparent;
 }
 
 .input-group .form-control {
     border-radius: var(--radius) 0 0 var(--radius) !important;
-    border-right: none !important;
+    border-right: 0 !important;
 }
 
 .input-group .btn {
@@ -438,133 +387,128 @@ a:hover {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border-radius: var(--radius) !important;
     padding: 9px 17px;
-    font-weight: 500;
-    font-size: 0.9rem;
     font-family: var(--font);
-    cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-    border: 1px solid transparent;
-    text-decoration: none;
-}
-
-.sw-btn--primary,
-.btn-primary {
-    background: var(--mark) !important;
-    color: var(--ink) !important;
-    border: 1px solid var(--ink) !important;
+    font-size: 1rem;
     font-weight: 600;
+    border-radius: var(--radius) !important;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
 }
 
-.sw-btn--primary:hover,
-.btn-primary:hover {
-    background: var(--mark) !important;
-    border-color: var(--ink) !important;
-    color: var(--ink) !important;
-}
-
-.sw-btn--ghost {
-    background: transparent !important;
-    color: var(--ink-2) !important;
-    border: 1px solid var(--ink-3) !important;
-}
-
-.sw-btn--ghost:hover {
-    background: var(--mark) !important;
-    border-color: var(--ink) !important;
-    color: var(--ink) !important;
-}
-
+.btn,
+.sw-btn--ghost,
 .sw-btn--danger {
+    color: var(--ink) !important;
     background: transparent !important;
-    color: var(--ink-2) !important;
     border: 1px solid var(--ink-3) !important;
 }
 
-.sw-btn--danger:hover {
-    background: transparent !important;
-    border-color: currentColor !important;
+.btn:hover {
+    background: var(--sheet) !important;
+    border-color: var(--ink) !important;
+}
+
+.btn.sw-btn--primary {
+    background: var(--mark) !important;
+    border: 1.5px solid var(--ink) !important;
+}
+
+.btn.sw-btn--primary:hover {
+    background: var(--sheet) !important;
+}
+
+.btn.sw-btn--danger:hover {
     color: var(--loss) !important;
+    border-color: var(--loss) !important;
 }
 
 /* The destructive choice in a confirmation dialog */
-.sw-btn--destructive {
-    background: var(--loss) !important;
+.btn.sw-btn--destructive {
     color: var(--sheet) !important;
-    border: 1px solid var(--loss) !important;
-    font-weight: 600;
-}
-
-.sw-btn--destructive:hover {
     background: var(--loss) !important;
     border-color: var(--loss) !important;
 }
 
+.btn.sw-btn--destructive:hover {
+    color: var(--loss) !important;
+    background: var(--sheet) !important;
+}
+
 .sw-btn--sm {
     padding: 5px 12px !important;
-    font-size: 0.8rem !important;
-    border-radius: var(--radius) !important;
+    font-size: 0.875rem !important;
 }
 
 .btn:disabled,
 .btn.disabled {
-    opacity: 0.45;
+    color: var(--ink-3) !important;
+    border-color: var(--grid) !important;
+    opacity: 1;
     cursor: not-allowed;
 }
 
-.icon-btn {
+.icon-btn,
+.row-remove {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: none;
     width: 32px;
     height: 32px;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     line-height: 1;
     color: var(--ink-2);
     background: transparent;
-    border: 1px solid var(--ink-3);
+    border: 1px solid transparent;
     border-radius: var(--radius);
     cursor: pointer;
-    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.icon-btn {
+    color: var(--ink);
+    border-color: var(--ink-3);
 }
 
 .icon-btn:hover {
-    color: var(--ink);
-    background: var(--mark);
+    background: var(--sheet);
     border-color: var(--ink);
 }
 
-.link-btn {
+.row-remove:hover {
+    color: var(--loss);
+    border-color: var(--loss);
+}
+
+.link-btn,
+.about-toggle {
     appearance: none;
     background: transparent;
     border: 0;
-    padding: 2px 4px;
+    padding: 2px 0;
     font: inherit;
     font-weight: 600;
     color: var(--ink);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
     cursor: pointer;
 }
 
-.link-btn:hover {
-    color: var(--ink);
+.link-btn:hover,
+.about-toggle:hover {
+    text-decoration-thickness: 2px;
 }
 
 /* ============================================================
-   Chart card: header, price, controls, graph
+   Chart: identity, price, periods, graph
    ============================================================ */
-.chart-card {
-    padding: 18px 20px 10px;
-}
-
 .chart-header {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
     min-width: 0;
 }
 
@@ -576,23 +520,25 @@ a:hover {
 .chart-title-group {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
 }
 
 .chart-title-text {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
     min-width: 0;
 }
 
 .logo-frame {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     flex: none;
     display: flex;
     align-items: center;
     justify-content: center;
     background: var(--sheet);
-    border: 1px solid var(--grid);
     border-radius: var(--radius);
     overflow: hidden;
 }
@@ -601,29 +547,22 @@ a:hover {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 7px;
+    padding: 5px;
 }
 
 .logo-monogram {
-    font-family: var(--font);
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--ink);
+    font-weight: 700;
 }
 
 .chart-symbol {
-    font-family: var(--font);
-    font-size: 1.4rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--ink);
+    font-size: 1.375rem;
+    font-weight: 650;
+    font-stretch: 88%;
     margin: 0;
-    line-height: 1.2;
 }
 
 .chart-company-name {
-    font-size: 0.88rem;
-    color: var(--ink-3);
+    color: var(--ink-2);
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -634,9 +573,9 @@ a:hover {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 12px 16px;
     flex-wrap: wrap;
-    margin-bottom: 4px;
+    gap: 14px 20px;
+    margin-bottom: 14px;
 }
 
 .price-block {
@@ -645,19 +584,18 @@ a:hover {
 
 .price-row {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: baseline;
     flex-wrap: wrap;
+    gap: 2px 16px;
 }
 
 .price-lg {
-    font-family: var(--font);
-    font-variant-numeric: tabular-nums;
-    font-size: 2rem;
+    display: inline-block;
+    font-size: 4rem;
     font-weight: 600;
+    font-stretch: 70%;
     letter-spacing: -0.01em;
-    color: var(--ink);
-    line-height: 1.1;
+    line-height: 1.05;
 }
 
 .price-lg--empty {
@@ -665,88 +603,63 @@ a:hover {
 }
 
 .price-caption {
-    text-wrap: balance;
-    font-family: var(--font);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-3);
-    margin-top: 5px;
-    min-height: 1.2em;
-}
-
-.caption-muted {
-    color: var(--ink-3);
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    margin-top: 4px;
+    min-height: 1.5em;
 }
 
 .caption-warn {
     color: var(--ink);
+    font-weight: 600;
 }
 
 .readout {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 8px;
 }
 
 .readout-period {
-    font-family: var(--font);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-3);
+    color: var(--ink-2);
+}
+
+/* Change text: gains green, losses red, and an arrow either way */
+.change-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .chip-arrow {
-    font-size: 0.68em;
-    line-height: 1;
-}
-
-/* Change chips — gains green, losses red, everywhere */
-.change-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-family: var(--font);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.88rem;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: var(--radius);
-    white-space: nowrap;
+    font-size: 0.75em;
 }
 
 .change-chip--up {
     color: var(--gain);
-    background: transparent;
 }
 
 .change-chip--down {
     color: var(--loss);
-    background: transparent;
 }
 
 .change-chip--flat {
     color: var(--ink-2);
-    background: transparent;
 }
 
 /* Missing data is not a zero change */
 .change-chip--na {
-    color: var(--ink-3);
-    background: transparent;
-    border: 1px dashed var(--ink-3);
-    font-weight: 500;
+    color: var(--ink-2);
+    font-weight: 400;
 }
 
 .change-chip--sm {
-    font-size: 0.76rem;
-    padding: 2px 7px;
+    font-size: 0.9375rem;
+    font-weight: 400;
 }
 
-/* ============================================================
-   Period segmented control
-   ============================================================ */
 .period-toolbar {
     min-width: 0;
     max-width: 100%;
@@ -755,12 +668,8 @@ a:hover {
 .period-seg {
     display: flex;
     gap: 2px;
-    padding: 3px;
-    background: var(--sheet);
-    border: 1px solid var(--grid);
-    border-radius: var(--radius);
-    overflow-x: auto;
     max-width: 100%;
+    overflow-x: auto;
     scrollbar-width: none;
 }
 
@@ -769,53 +678,34 @@ a:hover {
 }
 
 .period-btn {
-    font-family: var(--font);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    color: var(--ink-2);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: var(--radius);
-    padding: 5px 10px;
-    cursor: pointer;
-    white-space: nowrap;
-    line-height: 1.4;
     flex: none;
-    transition: color 120ms ease, background-color 120ms ease;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    padding: 8px 11px 6px;
+    white-space: nowrap;
 }
 
-.period-btn:hover:not(:disabled) {
-    color: var(--ink);
-    background: var(--paper);
+/* The scrolling strip would clip an outline drawn outside the button */
+.period-btn:focus-visible {
+    outline-offset: -2px;
 }
 
-/* Periods reaching beyond the available price history (API plan limit or
-   recent listing) render disabled, with the tooltip explaining why. */
+/* Periods longer than the price history; the tooltip says why */
 .period-btn:disabled {
     color: var(--ink-3);
-    opacity: 0.45;
+    text-decoration: line-through;
     cursor: not-allowed;
 }
 
-.period-btn--active {
-    color: var(--ink);
-    background: var(--paper);
-    border-color: var(--ink-3);
-    font-weight: 600;
-}
-
-/* ============================================================
-   Graph area: sized here, not in the figure, so each breakpoint
-   leaves supporting information within reach below the chart.
-   ============================================================ */
 .chart-body {
     position: relative;
+    background: var(--sheet);
 }
 
-/* !important: dcc.Graph(responsive=True) sets an inline height of 100% */
+/* Sized here, not in the figure, so each breakpoint can differ.
+   !important: dcc.Graph(responsive=True) sets an inline height of 100% */
 .stock-graph {
-    height: clamp(250px, 36vh, 360px) !important;
+    height: clamp(320px, 50vh, 520px) !important;
     width: 100%;
 }
 
@@ -831,7 +721,7 @@ a:hover {
 .chart-card--initial .chart-skeleton {
     display: block;
     position: absolute;
-    inset: 8px 0 12px 0;
+    inset: 0;
     height: auto !important;
 }
 
@@ -850,30 +740,21 @@ a:hover {
     right: 4px !important;
 }
 
-.js-plotly-plot .plotly .modebar-btn path {
-    fill: var(--ink-3) !important;
-}
-
-.js-plotly-plot .plotly .modebar-btn:hover path {
-    fill: var(--ink) !important;
-}
-
 .plotly-graph-div,
 .main-svg {
     background: transparent !important;
 }
 
 /* ============================================================
-   Stat grid (stock details, portfolio summary)
+   Labelled values (stock details, portfolio totals)
    ============================================================ */
 .stat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 44px;
 }
 
-/* Groups updated by separate callbacks still lay out as one grid */
+/* Groups updated by separate callbacks still lay out as one row */
 .stat-group {
     display: contents;
 }
@@ -883,64 +764,45 @@ a:hover {
 }
 
 .stat-label {
-    font-family: var(--font);
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 5px;
+    font-size: 0.875rem;
+    color: var(--ink-2);
 }
 
 .stat-value {
-    font-family: var(--font);
-    font-variant-numeric: tabular-nums;
-    font-size: 1.02rem;
+    font-size: 1.125rem;
     font-weight: 600;
-    color: var(--ink);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-stretch: 88%;
+    overflow-wrap: anywhere;
 }
 
 .stat-value--lg {
-    font-size: 1.2rem;
-    white-space: normal;
     display: flex;
-    align-items: center;
+    align-items: baseline;
     flex-wrap: wrap;
-    gap: 6px 8px;
+    gap: 2px 10px;
 }
 
 .stat-value--na {
-    color: var(--ink-3);
+    color: var(--ink-2);
 }
 
 .stat-note {
-    font-size: 0.75rem;
-    color: var(--ink-3);
-    margin-top: 4px;
-}
-
-.stat-value a {
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.stat-value a:hover {
-    text-decoration: underline;
+    font-size: 0.875rem;
+    color: var(--ink-2);
 }
 
 .about-section {
-    border-top: 1px solid var(--grid);
-    padding-top: 14px;
+    margin-top: 32px;
+    max-width: 75ch;
+}
+
+.about-section .panel-title {
+    font-size: 1.125rem;
+    margin-bottom: 6px;
 }
 
 .about-text {
     color: var(--ink-2);
-    line-height: 1.65;
-    font-size: 0.9rem;
     margin: 0;
     overflow-wrap: anywhere;
 }
@@ -957,28 +819,14 @@ a:hover {
 }
 
 .about-toggle {
-    appearance: none;
-    background: transparent;
-    border: 0;
-    color: var(--ink);
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.84rem;
-    font-weight: 600;
-    margin: 6px 0 0;
-    padding: 0;
-}
-
-.about-toggle:hover {
-    color: var(--ink);
-    text-decoration: underline;
+    margin-top: 6px;
 }
 
 /* ============================================================
    Watchlist
    ============================================================ */
 .watchlist-picker {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .watchlist-picker[hidden] {
@@ -986,21 +834,11 @@ a:hover {
 }
 
 .create-watchlist-form {
-    padding: 12px;
-    margin-bottom: 12px;
-    background: var(--sheet);
-    border: 1px solid var(--grid);
-    border-radius: var(--radius);
+    margin-bottom: 18px;
 }
 
 .create-watchlist-form .link-btn {
     margin-top: 8px;
-    font-size: 0.84rem;
-}
-
-.watchlist-panel {
-    border: 0;
-    background: transparent;
 }
 
 .watchlist-panel-header {
@@ -1008,18 +846,13 @@ a:hover {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 0 0 12px;
-    border-bottom: 1px solid var(--grid);
-    background: var(--sheet);
+    padding-bottom: 8px;
 }
 
 .watchlist-name {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 600;
-    font-size: 0.94rem;
-    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink-2);
     margin: 0;
     min-width: 0;
     overflow: hidden;
@@ -1027,28 +860,16 @@ a:hover {
     white-space: nowrap;
 }
 
-.watchlist-name::before {
-    content: none;
-    width: 3px;
-    height: 16px;
-    flex: none;
-    background: var(--mark);
-    border-radius: 2px;
-}
-
 .watchlist-rows {
     list-style: none;
     margin: 0;
-    padding: 4px 0;
+    padding: 0;
 }
 
 .watchlist-row {
     display: flex;
     align-items: center;
     gap: 4px;
-}
-
-.watchlist-row + .watchlist-row {
     border-top: 1px solid var(--grid);
 }
 
@@ -1059,118 +880,72 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 9px 10px;
+    gap: 12px;
+    padding: 10px 8px 8px;
+    font: inherit;
     text-align: left;
     color: var(--ink);
     background: transparent;
-    border: 1px solid transparent;
-    border-radius: var(--radius);
+    border: 0;
+    border-bottom: 2px solid transparent;
     cursor: pointer;
-    font: inherit;
-    transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .watchlist-select:hover {
-    background: var(--paper);
+    background: var(--sheet);
 }
 
-/* Red and green lose their contrast on yellow; the arrow carries direction */
-.watchlist-select--active .change-chip,
-.watchlist-select--active .watchlist-company {
-    color: var(--ink);
-}
-
-.watchlist-select--active {
-    background: var(--mark);
-    border-color: transparent;
-    box-shadow: inset 2px 0 0 var(--ink);
-}
-
+.watchlist-select--active,
 .watchlist-select--active:hover {
     background: var(--mark);
+    border-bottom-color: var(--ink);
+}
+
+/* Red, green and grey lose contrast on yellow; the arrow carries direction */
+.watchlist-select.watchlist-select--active * {
+    color: var(--ink);
 }
 
 .watchlist-row-info {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    line-height: 1.3;
+    line-height: 1.35;
 }
 
 .watchlist-ticker {
-    font-family: var(--font);
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--ink);
+    font-weight: 650;
 }
 
 .watchlist-company {
-    font-size: 0.78rem;
-    color: var(--ink-3);
+    font-size: 0.875rem;
+    color: var(--ink-2);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-/* Price + day change, right-aligned inside the row */
 .watchlist-row-quote {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 3px;
     flex: none;
-}
-
-.watchlist-price {
-    font-family: var(--font);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--ink);
+    line-height: 1.35;
 }
 
 .watchlist-price--empty {
-    color: var(--ink-3);
-    font-weight: 500;
+    color: var(--ink-2);
 }
 
 .row-date {
-    font-family: var(--font);
-    font-size: 0.68rem;
-    color: var(--ink);
-}
-
-.row-remove {
-    flex: none;
-    width: 30px;
-    height: 30px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    line-height: 1;
-    color: var(--ink-3);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
-}
-
-.row-remove:hover {
-    color: var(--loss);
-    background: transparent;
-    border-color: currentColor;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
 }
 
 .market-status {
-    text-wrap: balance;
-    margin-top: 10px;
-    font-family: var(--font);
-    font-size: 0.7rem;
-    letter-spacing: 0.03em;
-    color: var(--ink-3);
+    margin-top: 12px;
+    font-size: 0.875rem;
+    color: var(--ink-2);
 }
 
 .market-status:empty {
@@ -1179,68 +954,58 @@ a:hover {
 
 .status-line {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     flex-wrap: wrap;
-    gap: 6px;
-    font-family: var(--font);
-    font-size: 0.86rem;
-    letter-spacing: 0;
-    line-height: 1.45;
+    gap: 2px 8px;
+    color: var(--ink);
 }
 
 .status-line--error {
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--ink);
+    background: var(--sheet);
+    border: 1.5px solid var(--ink);
     border-radius: var(--radius);
     padding: 8px 12px;
-}
-
-.status-icon {
-    color: var(--ink);
 }
 
 /* ============================================================
    Dropdown (dcc.Dropdown)
    ============================================================ */
-.Select-control,
-.dark-dropdown .Select-control {
+.Select-control {
     background: var(--sheet) !important;
     border: 1px solid var(--ink-3) !important;
     border-radius: var(--radius) !important;
-    min-height: 40px;
-    font-size: 0.92rem;
+    min-height: 42px;
     color: var(--ink) !important;
-    transition: border-color 150ms ease;
 }
 
-.Select-control:hover {
-    border-color: var(--ink-3) !important;
+.Select-control:hover,
+.is-focused:not(.is-open) > .Select-control {
+    border-color: var(--ink) !important;
 }
 
 .is-focused:not(.is-open) > .Select-control {
-    border-color: var(--ink) !important;
-    box-shadow: 0 0 0 3px var(--ink) !important;
+    box-shadow: inset 0 0 0 1px var(--ink) !important;
 }
 
 .Select--single > .Select-control .Select-value,
-.Select-value-label {
-    color: var(--ink) !important;
-    line-height: 38px !important;
-}
-
+.Select-value-label,
 .Select-placeholder {
-    color: var(--ink-3) !important;
-    line-height: 38px !important;
+    color: var(--ink) !important;
+    line-height: 40px !important;
 }
 
-.Select-input > input {
-    color: var(--ink) !important;
+.Select--single > .Select-control .Select-value {
+    padding-right: 32px !important;
+}
+
+/* The control's own border shows focus; its hidden input would draw a box */
+.Select-input > input:focus-visible {
+    outline: none !important;
 }
 
 .Select-menu-outer {
     background: var(--sheet) !important;
-    border: 1px solid var(--ink-3) !important;
+    border: 1px solid var(--ink) !important;
     border-radius: var(--radius) !important;
     box-shadow: var(--shadow-float) !important;
     margin-top: 4px;
@@ -1252,65 +1017,43 @@ a:hover {
 .VirtualizedSelectOption {
     background: transparent !important;
     color: var(--ink) !important;
-    padding: 9px 14px !important;
-    font-size: 0.9rem;
+    padding: 6px 12px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .Select-option:hover,
 .Select-option.is-focused,
 .VirtualizedSelectFocusedOption {
-    background: var(--mark) !important;
-    color: var(--ink) !important;
+    background: var(--paper) !important;
 }
 
-.Select-option.is-selected {
+.Select-option.is-selected,
+.VirtualizedSelectSelectedOption {
     background: var(--mark) !important;
-    color: var(--ink) !important;
     font-weight: 600;
 }
 
-.Select-arrow-zone,
-.Select-clear-zone {
-    color: var(--ink-3) !important;
-}
-
-/* dcc.Dropdown in Dash 3 */
-.dash-dropdown .Select-control,
-.dash-dropdown-trigger {
-    background: var(--sheet) !important;
-    color: var(--ink) !important;
-}
-
 /* ============================================================
-   Empty / error states
+   Empty states
    ============================================================ */
 .empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 36px 20px;
-    min-height: 160px;
+    padding: 28px 0;
 }
 
-.empty-state-icon {
-    font-size: 1.8rem;
-    margin-bottom: 10px;
-    opacity: 0.55;
+.chart-empty .empty-state {
+    padding: 72px 24px;
+    text-align: center;
 }
 
 .empty-state-title {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--ink-2);
+    font-weight: 600;
 }
 
 .empty-state-sub {
-    font-size: 0.85rem;
-    color: var(--ink-3);
-    margin-top: 6px;
-    max-width: 34ch;
+    color: var(--ink-2);
+    margin-top: 2px;
 }
 
 .empty-state-action {
@@ -1318,62 +1061,45 @@ a:hover {
 }
 
 /* ============================================================
-   Loading: skeletons for the first load, a small pill for refreshes
+   Loading: flat blocks for the first load, a small label for
+   refreshes
    ============================================================ */
-@keyframes sw-shimmer {
-    0% { background-position: -240px 0; }
-    100% { background-position: 240px 0; }
-}
-
 .skeleton {
     display: block;
-    border-radius: var(--radius);
-    background: linear-gradient(90deg, var(--paper) 0%, var(--grid) 50%, var(--paper) 100%);
-    background-size: 480px 100%;
-    animation: sw-shimmer 1.4s ease-in-out infinite;
+    max-width: 100%;
+    background: var(--grid);
 }
 
 .skeleton--block {
     width: 100%;
-    border-radius: var(--radius);
 }
 
 .skeleton--logo {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius);
+    width: 36px;
+    height: 36px;
     flex: none;
 }
 
-.skeleton-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.skeleton-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.skeleton-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 12px;
-    background: var(--sheet);
-    border: 1px solid var(--grid);
-    border-radius: var(--radius);
-}
-
+.skeleton-stack,
 .skeleton-cell {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-/* dcc.Loading keeps content visible; this pill is the only indicator.
+.skeleton-cell {
+    min-width: 120px;
+}
+
+.skeleton-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 8px;
+    border-top: 1px solid var(--grid);
+}
+
+/* dcc.Loading keeps content visible; this label is the only indicator.
    Loading renders [outer.sw-loading > content.sw-loading + overlay]; only
    the overlay lets clicks through, so a background refresh never blocks
    the page. */
@@ -1381,44 +1107,21 @@ a:hover {
     pointer-events: none;
 }
 
-/* Top centre: the one spot every card leaves free (titles sit left,
-   actions right) */
 .updating-pill {
     position: absolute;
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 4px 11px;
-    font-family: var(--font);
-    font-size: 0.68rem;
+    padding: 3px 10px;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink);
     background: var(--sheet);
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    box-shadow: var(--shadow-float);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
     z-index: 5;
 }
 
-.updating-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--mark);
-    animation: sw-pulse 1s ease-in-out infinite;
-}
-
-@keyframes sw-pulse {
-    0%, 100% { opacity: 0.35; }
-    50% { opacity: 1; }
-}
-
-/* A first load already shows skeletons; don't stack a pill on them. The
+/* A first load already shows skeletons; don't stack a label on them. The
    chart's skeleton block always exists (hidden once loaded), so the chart
    card goes by its own first-load state instead. */
 .sw-loading:has(.skeleton:not(.chart-skeleton)) .updating-pill,
@@ -1427,11 +1130,11 @@ a:hover {
 }
 
 /* ============================================================
-   Toasts and dialog
+   Toasts and dialog: the only things that float
    ============================================================ */
 .toast-stack {
     position: fixed;
-    top: calc(var(--header-height) + 14px);
+    bottom: 16px;
     right: 16px;
     z-index: 1060;
     pointer-events: none;
@@ -1441,7 +1144,7 @@ a:hover {
 .toast-stack .toast {
     pointer-events: auto;
     background: var(--sheet) !important;
-    border: 1px solid var(--ink-3) !important;
+    border: 1.5px solid var(--ink) !important;
     border-radius: var(--radius) !important;
     box-shadow: var(--shadow-float) !important;
     color: var(--ink) !important;
@@ -1451,52 +1154,55 @@ a:hover {
 
 .toast-stack .toast-header {
     background: transparent !important;
-    border-bottom: 1px solid var(--grid) !important;
+    border-bottom: 0 !important;
     color: var(--ink) !important;
     font-weight: 600;
+    padding-bottom: 0;
 }
 
-.toast-stack .toast-body {
-    color: var(--ink-2) !important;
+/* The header names the kind of message; a colored square adds nothing */
+.toast-stack .toast-header > svg,
+.toast-stack .toast-header > .rounded {
+    display: none;
 }
-
 
 .sw-modal .modal-content {
     background: var(--sheet);
     color: var(--ink);
-    border: 1px solid var(--ink-3);
-    border-radius: 0;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
     box-shadow: var(--shadow-float);
 }
 
 .sw-modal .modal-header,
 .sw-modal .modal-footer {
-    border-color: var(--grid);
+    border: 0;
 }
 
 .sw-modal .modal-title {
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: 1.375rem;
+    font-weight: 650;
+    font-stretch: 88%;
 }
 
+.sw-modal .modal-body {
+    padding-block: 0;
+}
 
 .sw-modal .modal-body p {
     margin: 0 0 8px;
-    color: var(--ink-2);
 }
 
 .sw-modal .confirm-subject {
-    font-family: var(--font);
-    color: var(--ink) !important;
+    font-weight: 600;
 }
 
 .sw-modal .confirm-note {
-    font-size: 0.88rem;
-    color: var(--ink-3) !important;
+    color: var(--ink-2);
 }
 
-.modal-backdrop.show {
-    opacity: 0.7;
+.modal-backdrop {
+    --bs-backdrop-bg: var(--ink);
 }
 
 /* ============================================================
@@ -1510,6 +1216,7 @@ a:hover {
 .portfolio-stat-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    gap: 0;
     align-items: end;
 }
 
@@ -1519,9 +1226,7 @@ a:hover {
 }
 
 .portfolio-stat-grid .stat-value {
-    font-size: 1.35rem;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    font-size: 1.375rem;
 }
 
 .portfolio-stat-grid .portfolio-total {
@@ -1709,77 +1414,9 @@ a:hover {
     font-size: 0.875rem;
 }
 
-/* ============================================================
-   Scrollbar, selection
-   ============================================================ */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--paper);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--ink-3);
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--ink-3);
-}
-
 ::selection {
     background: var(--mark);
     color: var(--ink);
-}
-
-.details-card .stat-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px 24px;
-}
-.details-card .stat-cell {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-}
-.details-card .stat-value { white-space: normal; overflow-wrap: anywhere; }
-.details-card .stat-cell--metadata {
-    grid-column: span 2;
-    padding-top: 14px;
-    border-top: 1px solid var(--grid);
-}
-.details-card .stat-cell--metadata .stat-value {
-    font-family: var(--font);
-    font-size: 0.88rem;
-    font-weight: 400;
-}
-@media (max-width: 1199.98px) {
-    .portfolio-stat-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .portfolio-stat-grid .stat-cell:first-child {
-        grid-column: 1 / -1;
-        padding-bottom: 20px;
-    }
-    .portfolio-stat-grid .stat-cell:nth-child(2) {
-        border-left: 0;
-        padding-left: 0;
-    }
-    .details-card .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .details-card .stat-cell--metadata { grid-column: auto; }
-}
-@media (max-width: 575.98px) {
-    .portfolio-stat-grid { grid-template-columns: minmax(0, 1fr); }
-    .portfolio-stat-grid .stat-cell + .stat-cell {
-        border-left: 0;
-        border-top: 1px solid var(--grid);
-        padding: 10px 0;
-    }
-    .details-card .stat-grid { grid-template-columns: minmax(0, 1fr); }
-    .details-card .stat-cell--metadata { grid-column: auto; }
 }
 
 /* ============================================================
@@ -1787,44 +1424,54 @@ a:hover {
    ============================================================ */
 @media (max-width: 1199.98px) {
     .market-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 28px;
+    }
+
+    .portfolio-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .portfolio-stat-grid .stat-cell:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 20px;
+    }
+
+    .portfolio-stat-grid .stat-cell:nth-child(2) {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .portfolio-grid {
+        gap: 36px;
     }
 }
 
-/* Tablet and below: one column — search, chart, watchlist, details */
 @media (max-width: 991.98px) {
-    :root {
-        --gutter: 16px;
-    }
-
     .market-grid {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto;
         grid-template-areas:
+            "search"
             "chart"
             "watchlist"
             "details";
-        gap: 16px;
     }
 
     .portfolio-grid,
     .portfolio-grid--ledger {
         grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-        margin-bottom: 16px;
-    }
-
-    .price-lg {
-        font-size: 1.75rem;
     }
 }
 
 @media (max-width: 767.98px) {
+    /* The header scrolls away on phones instead of pinning its rows;
+       navigation takes its own row under brand and account controls */
     .sw-header {
-        gap: 8px 12px;
+        position: static;
+        padding-bottom: 0;
     }
 
-    /* Navigation takes its own row under brand and account controls */
     .sw-nav {
         order: 3;
         width: 100%;
@@ -1834,25 +1481,20 @@ a:hover {
         flex: 1;
     }
 
+    .sw-account {
+        gap: 14px;
+    }
 
     .sw-user {
         display: none;
     }
 
     .sw-main {
-        padding-top: 14px;
-    }
-
-    .sw-card {
-        padding: 14px;
-    }
-
-    .chart-card {
-        padding: 14px 14px 6px;
+        padding-top: 20px;
     }
 
     /* Single line: in a wrapping column, stretch would size every item to
-       the full period bar's width and push the page sideways. */
+       the full period strip's width and push the page sideways. */
     .chart-controls {
         align-items: stretch;
         flex-direction: column;
@@ -1863,101 +1505,44 @@ a:hover {
         min-width: 0;
     }
 
-    /* The header scrolls away on phones instead of pinning its rows. No
-       backdrop blur either: it would make the header the containing block
-       for the fixed sample badge below. */
-    .sw-header {
-        position: static;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
+    .stock-graph {
+        height: 300px !important;
     }
 
-    /* ...while the demo's sample-data badge stays on screen, pinned to the
-       bottom edge, at every scroll position. */
+    /* The demo's sample-data badge stays on screen, pinned to the bottom
+       edge, at every scroll position */
     .sample-badge {
         position: fixed;
         left: 50%;
         bottom: 12px;
         transform: translateX(-50%);
         z-index: 1045;
-        background: var(--sheet);
-        box-shadow: var(--shadow-float);
     }
 
     .sw-app--demo .sw-main {
         padding-bottom: 72px;
     }
-
-    .stock-graph {
-        height: 250px !important;
-    }
-
-    .stat-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 @media (max-width: 575.98px) {
-    .search-group {
-        max-width: none;
+    /* Room for log in and create account; the landing page has the link too */
+    .sw-source {
+        display: none;
     }
 
-    .sample-badge {
-        font-size: 0.66rem;
-    }
-
-    .sw-account .sw-link-btn {
-        font-size: 0.84rem;
-    }
-
-    .chart-header {
-        align-items: flex-start;
-    }
-
-    .price-lg {
-        font-size: 1.6rem;
-    }
-
-    /* Mono values (52-wk range, day chip) need the full width */
     .stat-grid {
+        gap: 14px 32px;
+    }
+
+    .portfolio-stat-grid {
         grid-template-columns: minmax(0, 1fr);
+        gap: 0;
     }
 
-    .stat-grid .stat-cell {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .stat-grid .stat-label {
-        margin-bottom: 0;
-        flex: none;
-    }
-
-    .stat-grid .stat-value {
-        text-align: right;
-        min-width: 0;
-    }
-
-    .stat-grid .stat-value--lg {
-        justify-content: flex-end;
-    }
-
-    .portfolio-stat-grid .stat-cell {
-        display: block;
-    }
-
-    .portfolio-stat-grid .stat-value {
-        text-align: left;
-    }
-
-    .portfolio-stat-grid .stat-value--lg {
-        justify-content: flex-start;
-    }
-
-    .trade-form-grid {
-        grid-template-columns: minmax(0, 1fr);
+    .portfolio-stat-grid .stat-cell + .stat-cell {
+        border-left: 0;
+        border-top: 1px solid var(--grid);
+        padding: 10px 0;
     }
 
     .toast-stack {
@@ -1971,7 +1556,7 @@ a:hover {
 }
 
 /* ============================================================
-   Reduced motion
+   Reduced motion (Bootstrap's own fades and collapses)
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1981,4 +1566,3 @@ a:hover {
         scroll-behavior: auto !important;
     }
 }
-

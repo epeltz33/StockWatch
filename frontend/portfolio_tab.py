@@ -308,7 +308,6 @@ def build_summary_cards(summary, is_sample=False):
 def build_positions_table(positions, editable=True):
     if not positions:
         return empty_state(
-            "\U0001f4bc",
             "No open positions",
             "Record your first trade to start tracking P/L." if editable else None,
         )
@@ -377,7 +376,6 @@ def build_allocation_chart(summary):
     allocations = summary["allocations"]
     if not allocations:
         return empty_state(
-            "\U0001f4ca",
             "Nothing to chart yet",
             "Allocation needs at least one priced holding."
             if summary.get("holding_count")
@@ -421,7 +419,7 @@ def transaction_label(txn):
 
 def build_transactions_list(transactions, editable=True):
     if not transactions:
-        return empty_state("\U0001f9fe", "No transactions recorded")
+        return empty_state("No transactions recorded")
 
     rows = []
     for txn in transactions:
@@ -463,7 +461,7 @@ def render_portfolio_section(source):
     editable = not source.read_only
     summary = source.portfolio_summary()
     if summary is None:
-        locked = empty_state("\U0001f512", "Log in to view your portfolio.")
+        locked = empty_state("Log in to view your portfolio.")
         return locked, None, None, None
     transactions = source.transactions(limit=25)
     return (

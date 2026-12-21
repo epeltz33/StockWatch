@@ -8,11 +8,15 @@ hand-crafted request would take.
 import json
 
 import pytest
+from plotly.utils import PlotlyJSONEncoder
 from sqlalchemy import event
 
 from app.extensions import db
+from app.links import REPO_URL
 from app.models import Stock, Transaction, User, Watchlist
 from app.services import sample_data, stock_services
+from frontend.data_sources import LiveSource, SampleSource
+from frontend.shell import build_header
 from tests.dash_client import DashClient, changed, response_props
 
 SAMPLE = ["AAPL", "MSFT", "NVDA"]
@@ -157,7 +161,7 @@ def test_demo_is_public_while_the_dashboard_requires_login(client):
 def test_demo_layout_labels_sample_data_and_omits_editing_controls(client):
     layout = json.dumps(client.get("/demo/_dash-layout").get_json(), ensure_ascii=False)
 
-    assert "Sample data · Not live prices" in layout
+    assert "Sample data, not live prices" in layout
     for editing_id in (
         "add-to-watchlist",
         "new-watchlist-toggle",
@@ -167,6 +171,21 @@ def test_demo_layout_labels_sample_data_and_omits_editing_controls(client):
         "refresh-watchlist",
     ):
         assert f'"{editing_id}"' not in layout, editing_id
+
+
+def test_only_the_demo_links_to_the_source_code():
+    demo, live = (
+        json.dumps(build_header(source), cls=PlotlyJSONEncoder)
+        for source in (SampleSource(), LiveSource())
+    )
+    assert REPO_URL in demo
+    assert REPO_URL not in live
+
+
+def test_demo_uses_the_shared_favicon(client):
+    html = client.get("/demo/").get_data(as_text=True)
+    assert "/static/favicon.svg" in html
+    assert "favicon.ico" not in html
 
 
 def test_demo_polling_is_disabled(app, client):
